@@ -272,14 +272,14 @@ function chips(id,ops,single){
     b.setAttribute('aria-pressed',on?'true':'false');save()});
   return box;
 }
-/* Pergunta de duas opções. o.labels troca "Não/Sim"; o.def deixa uma opção já marcada; detalhes abrem com "sim". */
+/* Pergunta de duas opções. o.labels troca "Não/Sim"; o.def deixa uma opção já marcada; detalhes abrem com "sim" (ou com "não", se o.abreCom='nao'). */
 function question(id,title,sub,kids,o={}){
   const [l0,l1]=o.labels||['Não','Sim'];
   const yn=h('div',{class:'yn'+(o.labels?' neutral':''),role:'group','aria-label':title},
     h('button',{type:'button','data-v':'nao','aria-pressed':'false',text:l0}),
     h('button',{type:'button','data-v':'sim','aria-pressed':'false',text:l1}));
   const qt=h('div',{class:'qt'},title); if(sub) qt.append(h('small',{text:sub}));
-  const q=h('div',{class:'q'+(o.first?' first':''),id:'q-'+id,'data-yn':id},h('div',{class:'qhead'},qt,yn));
+  const q=h('div',{class:'q'+(o.first?' first':''),id:'q-'+id,'data-yn':id,'data-abre':o.abreCom||'sim'},h('div',{class:'qhead'},qt,yn));
   if(kids.length) q.append(h('div',{class:'more',hidden:''},...kids));
   yn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;applyYN(q,b.dataset.v);save()});
   if(o.def) applyYN(q,o.def);
@@ -288,7 +288,7 @@ function question(id,title,sub,kids,o={}){
 function applyYN(q,v){
   q.dataset.ans=v||''; q.classList.remove('missing');
   q.querySelectorAll(':scope > .qhead .yn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
-  const m=q.querySelector(':scope > .more'); if(m) m.hidden = v!=='sim';
+  const m=q.querySelector(':scope > .more'); if(m) m.hidden = v!==(q.dataset.abre||'sim');
 }
 function setYN(id,v){const q=document.getElementById('q-'+id); if(q) applyYN(q,v)}
 const yn = id => (document.getElementById('q-'+id)||{dataset:{}}).dataset.ans || '';
@@ -302,8 +302,7 @@ sId.append(
   question('quem','Quem está preenchendo?',null,[
     field('resp-nome','Seu nome',{req:true,ac:'name'}),
     h('span',{class:'lbl',text:'Qual a sua relação com o paciente?'}),chips('relacao',RELACAO,true),
-    field('resp-rel-outro','Se for outra, qual?',{ph:'Opcional'}),
-    field('nome','Nome completo do paciente',{req:true})
+    field('resp-rel-outro','Se for outra, qual?',{ph:'Opcional'})
   ],{first:true,labels:['Paciente','Responsável']}),
   field('cirurgia','Qual cirurgia você vai fazer?',{area:true,req:true,hint:'Descreva com as suas palavras.'}),
   h('div',{class:'row2'},field('peso','Peso (kg)',{type:'number',mode:'decimal',req:true}),field('altura','Altura (cm)',{type:'number',mode:'numeric',req:true})),
@@ -321,7 +320,6 @@ SAUDE.forEach(c=>{
   if(c.texto) kids.push(field(c.id+'-txt',c.texto,{area:true}));
   sSaude.append(question(c.id,c.q,c.ex,kids));
 });
-sSaude.append(question('func','Consegue subir 2 lances de escada sem parar?','Sem precisar parar por falta de ar, cansaço ou dor no peito',[]));
 
 /* ---- 3. Medicamentos ---- */
 const sMed=$('#sec-med');
@@ -361,6 +359,7 @@ sHab.append(
   question('fumo','Fuma ou já fumou?','Inclui cigarro eletrônico (vape) e narguilé',[h('span',{class:'lbl',text:'Marque o que usa ou usou:'}),chips('fumo',FUMO),h('div',{class:'row2'},field('fumo-qtd','Quantos por dia?'),field('fumo-anos','Há quantos anos?')),field('fumo-parou','Se parou, há quanto tempo?',{ph:'Opcional'})],{first:true}),
   question('alcool','Consome bebida alcoólica?',null,[h('span',{class:'lbl',text:'Com que frequência?'}),chips('alcool',FREQ_ALC,true),field('alcool-qtd','Quanto bebe de cada vez?',{ph:'Ex.: 3 latas de cerveja'})]),
   question('drogas','Usa ou já usou alguma droga recreativa?','Ex.: maconha, cocaína, crack, ecstasy. Sua resposta é sigilosa e importante para a sua segurança.',[field('drogas-txt','Qual, com que frequência e quando foi a última vez?',{area:true})]),
+  question('ativ','Realiza atividade física regularmente?',null,[question('func','Consegue subir 2 lances de escada sem parar?','Sem precisar parar por falta de ar, cansaço ou dor no peito',[])],{abreCom:'nao'}),
   question('alergia','Tem alguma alergia?','Remédios, alimentos, látex, esparadrapo…',[field('alergia-txt','A que você tem alergia?',{area:true})]),
   question('gest','Para o sexo feminino: existe chance de estar grávida ou está amamentando?','Se o paciente for do sexo masculino, marque Não.',[h('span',{class:'lbl',text:'Marque o que se aplica:'}),chips('gest',['Pode estar grávida','Está amamentando'])])
 );
@@ -426,17 +425,16 @@ function apList(){
 }
 function buildMsg(){
   const L=[]; const i=imc(); const resp=yn('quem')==='sim';
-  const nome=val('nome'); const primeiro=nome.split(/\s+/)[0]||nome;
   L.push('*Avaliação pré-anestésica*');
   if(resp){const r=picked('relacao')[0];const rel=r==='Outro'?(val('resp-rel-outro')||'outro'):(r||'');
-    L.push('Paciente: '+nome+' · preenchido por '+val('resp-nome')+(rel?', '+rel.toLowerCase():''))}
+    L.push('Preenchido por '+val('resp-nome')+(rel?', '+rel.toLowerCase():''))}
   else L.push('Preenchido pelo próprio paciente');
   L.push('');
-  L.push((resp?primeiro+' ':'')+'P '+val('peso')+'kg, Alt '+val('altura')+'cm'+(i?', IMC '+i.toFixed(1).replace('.',','):''));
+  L.push('P '+val('peso')+'kg, Alt '+val('altura')+'cm'+(i?', IMC '+i.toFixed(1).replace('.',','):''));
   if(yn('gest')==='sim'){const g=picked('gest').map(t=>t==='Pode estar grávida'?'Possibilidade de gestação':'Amamentando');L.push(g.length?g.join(', '):'Gestação/amamentação (não especificou)')}
   L.push('Cirurgia (relato): '+val('cirurgia'));
   const ap=apList(); L.push('AP: '+(ap.length?ap.join(', '):'nega comorbidades'));
-  L.push(yn('func')==='sim'?'CF: sobe 2 lances de escada sem parar (> 4 METs)':'CF: NÃO sobe 2 lances de escada sem parar (< 4 METs)');
+  L.push(yn('ativ')==='sim'?'CF: pratica atividade física regularmente':(yn('func')==='sim'?'CF: sedentário, sobe 2 lances de escada sem parar (> 4 METs)':'CF: sedentário, NÃO sobe 2 lances de escada sem parar (< 4 METs)'));
   const muc=[];
   if(yn('med')==='sim')[...medList.querySelectorAll('.med')].forEach(r=>{const[n,t]=r.querySelectorAll('input');if(n.value.trim())muc.push(n.value.trim()+ult(t.value.trim()))});
   if(yn('vit')==='sim')muc.push('suplementos: '+(val('vit-txt')||'não especificou'));
