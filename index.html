@@ -342,7 +342,7 @@ sMed.append(
   question('med','Usou algum remédio nos últimos 10 dias?','Inclusive os que você não toma todo dia, como a cada 3 dias ou só quando precisa',[h('span',{class:'lbl',text:'Quais remédios usou nos últimos 10 dias?'}),medList,addBtn],{first:true}),
   question('vit','Toma vitaminas, suplementos ou fitoterápicos?','Ex.: chás, cápsulas naturais, colágeno, ômega 3',[field('vit-txt','Quais?')]),
   question('anticoag','Toma remédio para "afinar o sangue"?','Anticoagulantes ou antiagregantes. Ex.: AAS, clopidogrel, Xarelto, Eliquis, Marevan',[h('span',{class:'lbl',text:'Marque qual:'}),chips('anticoag',ANTICOAG),field('anticoag-outro','Outro (escreva)',{ph:'Opcional'}),field('anticoag-ult','Quando tomou a última dose?',{ph:'Ex.: ontem à noite'})]),
-  question('caneta','Usa caneta ou remédio para emagrecer ou para diabetes?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data da última aplicação ou comprimido',{ph:'Ex.: quinta-feira, dia 26'})])
+  question('caneta','Usa caneta ou remédio para emagrecer?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data com dia e mês da última aplicação ou comprimido',{ph:'Ex.: quinta-feira, dia 26'})])
 );
 
 /* ---- 4. Cirurgias e anestesias anteriores ---- */
@@ -433,7 +433,7 @@ function buildMsg(){
   else L.push('Preenchido pelo próprio paciente');
   L.push('');
   L.push((resp?primeiro+' ':'')+'P '+val('peso')+'kg, Alt '+val('altura')+'cm'+(i?', IMC '+i.toFixed(1).replace('.',','):''));
-  if(yn('gest')==='sim'){const g=picked('gest').map(t=>t==='Pode estar grávida'?'⚠️ possibilidade de gestação':'Amamentando');L.push(g.length?g.join(', '):'⚠️ gestação/amamentação (não especificou)')}
+  if(yn('gest')==='sim'){const g=picked('gest').map(t=>t==='Pode estar grávida'?'Possibilidade de gestação':'Amamentando');L.push(g.length?g.join(', '):'Gestação/amamentação (não especificou)')}
   L.push('Cirurgia (relato): '+val('cirurgia'));
   const ap=apList(); L.push('AP: '+(ap.length?ap.join(', '):'nega comorbidades'));
   L.push(yn('func')==='sim'?'CF: sobe 2 lances de escada sem parar (> 4 METs)':'CF: NÃO sobe 2 lances de escada sem parar (< 4 METs)');
@@ -441,21 +441,21 @@ function buildMsg(){
   if(yn('med')==='sim')[...medList.querySelectorAll('.med')].forEach(r=>{const[n,t]=r.querySelectorAll('input');if(n.value.trim())muc.push(n.value.trim()+ult(t.value.trim()))});
   if(yn('vit')==='sim')muc.push('suplementos: '+(val('vit-txt')||'não especificou'));
   L.push('MUC: '+(muc.length?muc.join(', '):(yn('med')==='sim'?'usa, mas não listou':'nega')));
-  if(yn('anticoag')==='sim'){const x=picked('anticoag');if(val('anticoag-outro'))x.push(val('anticoag-outro'));L.push('⚠️ Anticoag/antiagreg: '+(x.join(', ')||'não especificou')+ult(val('anticoag-ult')))}
-  if(yn('caneta')==='sim'){const x=picked('caneta');if(val('caneta-outro'))x.push(val('caneta-outro'));L.push('⚠️ GLP-1/emagrecedor: '+(x.join(', ')||'não especificou')+ult(val('caneta-ult')))}
+  if(yn('anticoag')==='sim'){const x=picked('anticoag');if(val('anticoag-outro'))x.push(val('anticoag-outro'));L.push('Anticoag/antiagreg: '+(x.join(', ')||'não especificou')+ult(val('anticoag-ult')))}
+  if(yn('caneta')==='sim'){const x=picked('caneta');if(val('caneta-outro'))x.push(val('caneta-outro'));L.push('GLP-1/emagrecedor: '+(x.join(', ')||'não especificou')+ult(val('caneta-ult')))}
   L.push('AC: '+(yn('cirPrev')==='sim'?(val('cirPrev-txt')||'sim (não descreveu)'):'nega cirurgias/anestesias prévias'));
   const neg=[];
-  if(yn('cirPrev')==='sim'){if(yn('intercor')==='sim')L.push('⚠️ Intercorrência prévia: '+(val('intercor-txt')||'não descreveu'));else neg.push('intercorrências prévias')}
-  if(yn('familia')==='sim')L.push('⚠️ Familiar c/ intercorrência anestésica: '+(val('familia-txt')||'não descreveu'));else neg.push('história familiar de intercorrência anestésica');
+  if(yn('cirPrev')==='sim'){if(yn('intercor')==='sim')L.push('Intercorrência prévia: '+(val('intercor-txt')||'não descreveu'));else neg.push('intercorrências prévias')}
+  if(yn('familia')==='sim')L.push('Familiar c/ intercorrência anestésica: '+(val('familia-txt')||'não descreveu'));else neg.push('história familiar de intercorrência anestésica');
   if(neg.length)L.push('Nega '+neg.join(' e '));
   const vic=[];
   if(yn('fumo')==='sim'){const tipo=picked('fumo').map(t=>t.replace(' (vape)','').toLowerCase());const parou=val('fumo-parou');
     vic.push((parou?'ex-tabagista':'tabagista')+(tipo.length?' ('+tipo.join(', ')+')':'')+(val('fumo-qtd')?' '+val('fumo-qtd')+'/dia':'')+(val('fumo-anos')?' há '+val('fumo-anos')+' anos':'')+(parou?', parou há '+parou:''))}
   if(yn('alcool')==='sim')vic.push('etilista'+([picked('alcool')[0],val('alcool-qtd')].filter(Boolean).length?' ('+[picked('alcool')[0],val('alcool-qtd')].filter(Boolean).join(', ').toLowerCase()+')':''));
   if(yn('drogas')==='sim')vic.push('drogas: '+(val('drogas-txt')||'não especificou'));
-  const alg=yn('alergia')==='sim'?'⚠️ Alergia: '+(val('alergia-txt')||'não especificou'):'Nega alergias';
+  const alg=yn('alergia')==='sim'?'Alergia: '+(val('alergia-txt')||'não especificou'):'Nega alergias';
   L.push(alg+', '+(vic.length?vic.join(', '):'nega vícios'));
-  L.push($('#ciente').checked?'Oriento jejum e internação':'⚠️ Não confirmou leitura das orientações de jejum e internação');
+  L.push($('#ciente').checked?'Oriento jejum e internação':'Não confirmou leitura das orientações de jejum e internação');
   L.push('');
   L.push('*Acompanhante:* '+((val('acomp-nome')||val('acomp-tel'))?[val('acomp-nome'),val('acomp-tel')].filter(Boolean).join(' · '):'não informou'));
   if(val('duvidas'))L.push('*Dúvidas/preocupações:* '+val('duvidas'));
