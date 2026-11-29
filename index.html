@@ -135,7 +135,9 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .salvar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .salvar.ok{border-color:#1E8B50;color:#1E8B50}
 body.digitando .salvar,body.digitando .aviso-salvo{display:none}
-.aviso-salvo{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;font-size:.92rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line-2);border-radius:8px;padding:10px 14px;box-shadow:0 2px 10px rgba(15,29,44,.12)}
+.aviso-salvo{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;font-size:.92rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line-2);border-radius:8px;padding:10px 14px;box-shadow:0 2px 10px rgba(15,29,44,.12);transition:opacity .7s ease;animation:avisoEntra .3s ease-out}
+.aviso-salvo.saindo{opacity:0}
+@keyframes avisoEntra{from{opacity:0;transform:translateY(6px)}}
 .ghost{font:inherit;font-weight:500;padding:12px;border-radius:8px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer}
 .foot{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px solid var(--line)}
 button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -461,9 +463,12 @@ function progress(){
 /* ---- Respostas no aparelho do paciente ----
    Enquanto a página está aberta, as respostas ficam na sessão (sobrevivem a recarregar a página).
    Só o botão "Salvar respostas" guarda para depois de fechar; sem salvar, o formulário volta em branco. */
-const KEY_SALVO='avaliacao-pre-anestesica-salvo-v6', KEY_SESSAO='avaliacao-pre-anestesica-sessao-v6';
+const KEY_SALVO='avaliacao-pre-anestesica-salvo-v6', KEY_SESSAO='avaliacao-pre-anestesica-sessao-v6', KEY_ENVIO='avaliacao-pre-anestesica-envio-v6';
 try{localStorage.removeItem('avaliacao-pre-anestesica-v5')}catch(e){}
 const ler=(st,k)=>{try{return st.getItem(k)}catch(e){return null}};
+/* Depois de enviar, as respostas ficam no aparelho até o fim do dia e são apagadas a partir do dia seguinte */
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+{const env=ler(localStorage,KEY_ENVIO); if(env&&env<hojeISO()){try{localStorage.removeItem(KEY_SALVO);localStorage.removeItem(KEY_ENVIO);sessionStorage.removeItem(KEY_SESSAO)}catch(e){}}}
 function snapshot(){
   const s={f:{},yn:{},ch:{},meds:[],ciente:$('#ciente').checked};
   document.querySelectorAll('#form input[type=text],#form input[type=tel],#form textarea').forEach(i=>{if(!/^med[nt]\d/.test(i.id)&&i.value)s.f[i.id]=i.value});
@@ -480,10 +485,12 @@ function estadoSalvar(){
   const ok = atual===salvo; b.classList.toggle('ok',ok);
   b.querySelector('span').textContent = ok ? 'Respostas salvas' : 'Salvar respostas';
 }
-let avisoT;
-function avisa(t){const a=$('#avisoSalvo');a.textContent=t;a.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(()=>a.hidden=true,4500)}
+let avisoT,avisoT2;
+function avisa(t){const a=$('#avisoSalvo');clearTimeout(avisoT);clearTimeout(avisoT2);
+  a.textContent=t;a.classList.remove('saindo');a.hidden=true;void a.offsetWidth;a.hidden=false;
+  avisoT=setTimeout(()=>{a.classList.add('saindo');avisoT2=setTimeout(()=>{a.hidden=true;a.classList.remove('saindo')},700)},9000)}
 $('#salvarBtn').addEventListener('click',()=>{
-  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));avisa('Salvo neste celular. Você pode fechar e continuar depois pelo mesmo link.')}
+  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));avisa('Salvo neste dispositivo. Você pode fechar e continuar depois pelo mesmo link.')}
   catch(e){avisa('Não foi possível salvar neste navegador.')}
   estadoSalvar();
 });
@@ -579,6 +586,7 @@ $('#form').addEventListener('submit',e=>{
   const url='https://wa.me/'+num+'?text='+encodeURIComponent(msg);
   $('#waLink').href=url; $('#preview').textContent=msg; $('#lembraFoto').hidden=!(yn('med')==='sim'&&usaFoto());
   $('#done').hidden=false; $('#done').scrollIntoView({behavior:'smooth',block:'start'});
+  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));localStorage.setItem(KEY_ENVIO,hojeISO())}catch(e){} estadoSalvar();
   /* Abre o WhatsApp direto; se o navegador bloquear a nova aba, abre na mesma */
   const w=window.open(url,'_blank'); if(w) w.opener=null; else location.href=url;
 });
