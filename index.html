@@ -342,7 +342,7 @@ sMed.append(
   question('med','Usou algum remédio nos últimos 10 dias?','Inclusive os que você não toma todo dia, como a cada 3 dias ou só quando precisa',[h('span',{class:'lbl',text:'Quais remédios usou nos últimos 10 dias?'}),medList,addBtn],{first:true}),
   question('vit','Toma vitaminas, suplementos ou fitoterápicos?','Ex.: chás, cápsulas naturais, colágeno, ômega 3',[field('vit-txt','Quais?')]),
   question('anticoag','Toma remédio para "afinar o sangue"?','Anticoagulantes ou antiagregantes. Ex.: AAS, clopidogrel, Xarelto, Eliquis, Marevan',[h('span',{class:'lbl',text:'Marque qual:'}),chips('anticoag',ANTICOAG),field('anticoag-outro','Outro (escreva)',{ph:'Opcional'}),field('anticoag-ult','Quando tomou a última dose?',{ph:'Ex.: ontem à noite'})]),
-  question('caneta','Usa caneta ou remédio para emagrecer?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data com dia e mês da última aplicação ou comprimido',{ph:'Ex.: quinta-feira, dia 26'})])
+  question('caneta','Usa caneta ou remédio para emagrecer?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data com dia e mês da última aplicação ou comprimido',{ph:'Ex.: 26/11'})])
 );
 
 /* ---- 4. Cirurgias e anestesias anteriores ---- */
