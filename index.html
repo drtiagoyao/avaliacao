@@ -28,7 +28,7 @@ html,body{margin:0}
 [hidden]{display:none!important}
 button,.chip,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{background:var(--bg);color:var(--body);font-family:var(--font-ui);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
 .page{max-width:680px;margin:0 auto}
 p{margin:0}
 .muted{color:var(--muted)}
@@ -131,6 +131,11 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .tel{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:.92rem;font-weight:500;color:var(--navy);text-decoration:none;padding:10px 14px;min-height:44px;border:1px solid var(--line-2);border-radius:8px;background:var(--sheet)}
 .tel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sh .no.ok::after{content:" ✓";color:#1E8B50;font-weight:700}
+.salvar{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.95rem;font-weight:600;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--navy);background:var(--sheet);color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(15,29,44,.14)}
+.salvar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.salvar.ok{border-color:#1E8B50;color:#1E8B50}
+body.digitando .salvar,body.digitando .aviso-salvo{display:none}
+.aviso-salvo{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;font-size:.92rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line-2);border-radius:8px;padding:10px 14px;box-shadow:0 2px 10px rgba(15,29,44,.12)}
 .ghost{font:inherit;font-weight:500;padding:12px;border-radius:8px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer}
 .foot{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px solid var(--line)}
 button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -164,6 +169,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 
   <form id="form" novalidate>
     <main>
+      <p class="note" id="recuperado" hidden><b>Suas respostas salvas foram recuperadas.</b> Continue de onde parou.</p>
       <section class="card" id="sec-id">
         <div class="sh"><span class="no">01</span><h2>Sobre você e a cirurgia</h2></div>
       </section>
@@ -232,6 +238,8 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
     </main>
   </form>
 </div>
+<button type="button" class="salvar" id="salvarBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Salvar respostas</span></button>
+<p class="aviso-salvo" id="avisoSalvo" role="status" aria-live="polite" hidden></p>
 
 <script>
 /* ===== Configuração =====
@@ -450,8 +458,12 @@ function progress(){
   const pb=$('#pbar'),pt=$('#ptxt'); if(pb)pb.style.width=(total?done/total*100:0)+'%'; if(pt)pt.textContent=done+' de '+total;
 }
 
-/* ---- Rascunho no aparelho do paciente ---- */
-const KEY='avaliacao-pre-anestesica-v5';
+/* ---- Respostas no aparelho do paciente ----
+   Enquanto a página está aberta, as respostas ficam na sessão (sobrevivem a recarregar a página).
+   Só o botão "Salvar respostas" guarda para depois de fechar; sem salvar, o formulário volta em branco. */
+const KEY_SALVO='avaliacao-pre-anestesica-salvo-v6', KEY_SESSAO='avaliacao-pre-anestesica-sessao-v6';
+try{localStorage.removeItem('avaliacao-pre-anestesica-v5')}catch(e){}
+const ler=(st,k)=>{try{return st.getItem(k)}catch(e){return null}};
 function snapshot(){
   const s={f:{},yn:{},ch:{},meds:[],ciente:$('#ciente').checked};
   document.querySelectorAll('#form input[type=text],#form input[type=tel],#form textarea').forEach(i=>{if(!/^med[nt]\d/.test(i.id)&&i.value)s.f[i.id]=i.value});
@@ -460,14 +472,33 @@ function snapshot(){
   medList.querySelectorAll('.med').forEach(r=>{const [n,t]=r.querySelectorAll('input');if(n.value||t.value)s.meds.push([n.value,t.value])});
   return s;
 }
-function save(){progress();confere();try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
+function save(){progress();confere();try{sessionStorage.setItem(KEY_SESSAO,JSON.stringify(snapshot()))}catch(e){}estadoSalvar()}
+let inicial='';
+function estadoSalvar(){
+  const atual=JSON.stringify(snapshot()), salvo=ler(localStorage,KEY_SALVO), b=$('#salvarBtn');
+  b.hidden = atual===inicial && !salvo;
+  const ok = atual===salvo; b.classList.toggle('ok',ok);
+  b.querySelector('span').textContent = ok ? 'Respostas salvas' : 'Salvar respostas';
+}
+let avisoT;
+function avisa(t){const a=$('#avisoSalvo');a.textContent=t;a.hidden=false;clearTimeout(avisoT);avisoT=setTimeout(()=>a.hidden=true,4500)}
+$('#salvarBtn').addEventListener('click',()=>{
+  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));avisa('Salvo neste celular. Você pode fechar e continuar depois pelo mesmo link.')}
+  catch(e){avisa('Não foi possível salvar neste navegador.')}
+  estadoSalvar();
+});
+/* Com o teclado aberto, o botão sai da frente */
+document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]),textarea'))document.body.classList.add('digitando')});
+document.addEventListener('focusout',()=>document.body.classList.remove('digitando'));
 /* Depois de uma tentativa de envio, some o aviso quando não houver mais nada faltando */
 const faltaTxt = n => n===1 ? 'Falta 1 resposta. Ela está marcada em laranja.' : 'Faltam '+n+' respostas. Elas estão marcadas em laranja.';
 function confere(){const err=$('#err');if(err.hidden)return;
   const n=[...document.querySelectorAll('.q.missing,.bad')].filter(visible).length;
   if(n) err.textContent=faltaTxt(n); else err.hidden=true}
 function load(){
-  let s; try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){} if(!s)return;
+  const ses=ler(sessionStorage,KEY_SESSAO), sal=ler(localStorage,KEY_SALVO);
+  let s; try{s=JSON.parse(ses||sal||'null')}catch(e){} if(!s)return;
+  if(!ses&&sal) $('#recuperado').hidden=false;
   Object.entries(s.f||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
   Object.entries(s.yn||{}).forEach(([id,v])=>setYN(id,v));
   Object.entries(s.ch||{}).forEach(([id,vs])=>document.querySelectorAll('#'+CSS.escape(id)+' .chip').forEach(b=>b.setAttribute('aria-pressed',vs.includes(b.dataset.v)?'true':'false')));
@@ -476,7 +507,8 @@ function load(){
 }
 document.addEventListener('input',e=>{e.target.classList.remove('bad');if(e.target.tagName==='TEXTAREA')cresce(e.target);if(e.target.id==='peso'||e.target.id==='altura')imc();save()});
 $('#ciente').addEventListener('change',save);
-load(); fotoSync(); relSync(); document.querySelectorAll('input').forEach(i=>i._sync&&i._sync()); progress();
+inicial=JSON.stringify(snapshot());
+load(); fotoSync(); relSync(); document.querySelectorAll('input').forEach(i=>i._sync&&i._sync()); progress(); estadoSalvar();
 /* Pedido de ligação, para quem tem dificuldade com o formulário */
 $('#telBtn').href='https://wa.me/'+waNumber()+'?text='+encodeURIComponent('Olá, Dr. Tiago. Prefiro conversar por telefone sobre a avaliação pré-anestésica.');
 document.querySelectorAll('#form textarea').forEach(t=>{if(t.value&&visible(t))cresce(t)});
