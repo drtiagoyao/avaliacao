@@ -94,10 +94,10 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .chip[aria-pressed=true]::before{background-color:var(--navy);border-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2L9.5 3.6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 /* Remédios */
-.med{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
-.med .x{font:inherit;border:1px solid transparent;background:transparent;color:var(--muted);width:44px;height:46px;cursor:pointer;font-size:1.3rem;line-height:1;border-radius:6px}
+.med{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:start;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.med .x{font:inherit;border:1px solid transparent;background:transparent;color:var(--muted);width:44px;height:46px;margin-top:29px;cursor:pointer;font-size:1.3rem;line-height:1;border-radius:6px}
 .add{font:inherit;font-size:.95rem;font-weight:500;color:var(--navy);background:transparent;border:1px dashed var(--line-2);border-radius:6px;padding:12px;min-height:46px;cursor:pointer;text-align:left}
-@media (max-width:480px){.med{grid-template-columns:1fr auto}.med label:nth-child(2){grid-column:1/2}}
+@media (max-width:480px){.med{grid-template-columns:1fr auto}.med label:nth-child(2){grid-column:1/-1}.med .x{grid-column:2;grid-row:1}}
 
 /* ---------- Orientações ---------- */
 .guide{border-top:3px solid var(--navy)}
@@ -123,6 +123,14 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .done{border-top:3px solid #1E8B50}
 .done a.btn{display:block;text-align:center;font-weight:600;padding:14px;border-radius:8px;background:#1E8B50;color:#fff;text-decoration:none}
 .done pre{white-space:pre-wrap;word-break:break-word;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-family:var(--font-ui);font-size:.85rem;max-height:320px;overflow:auto;margin:0}
+.quick{display:flex;flex-wrap:wrap;gap:6px;font-weight:400}
+.quick button{font:inherit;font-size:.88rem;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer}
+.quick button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--navy-ink)}
+.foto-nota{font-size:.92rem;color:var(--body);padding:10px 12px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+.aprox{font-size:.86rem;color:var(--muted);margin-top:-6px}
+.tel{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:.92rem;font-weight:500;color:var(--navy);text-decoration:none;padding:10px 14px;min-height:44px;border:1px solid var(--line-2);border-radius:8px;background:var(--sheet)}
+.tel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sh .no.ok::after{content:" ✓";color:#1E8B50;font-weight:700}
 .ghost{font:inherit;font-weight:500;padding:12px;border-radius:8px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer}
 .foot{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px solid var(--line)}
 button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -150,6 +158,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
         <div><dt>Formato</dt><dd>Respostas por toque</dd></div>
         <div><dt>Envio</dt><dd>Pelo WhatsApp</dd></div>
       </dl>
+      <a class="tel" id="telBtn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Prefiro conversar por telefone</a>
     </div>
   </header>
 
@@ -213,6 +222,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
       <section class="card done" id="done" hidden>
         <div class="sh"><span class="no">✓</span><h2>Obrigado!</h2></div>
         <p>O WhatsApp vai abrir com suas respostas prontas. Lá, é só tocar em <b>enviar</b>. Se não abrir, toque no botão abaixo. Vou ler suas respostas e, se precisar, entro em contato.</p>
+        <p class="note" id="lembraFoto" hidden><b>Não esqueça:</b> mande a foto das caixas ou da receita dos remédios nessa mesma conversa do WhatsApp.</p>
         <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
         <p class="muted">Se o WhatsApp não abrir, copie a mensagem e envie para (11) 99258-2328.</p>
         <button type="button" class="ghost" id="copyBtn">Copiar mensagem</button>
@@ -248,6 +258,7 @@ const ANTICOAG = ['AAS (Aspirina)','Clopidogrel','Prasugrel','Ticagrelor (Brilin
 const CANETAS = ['Mounjaro','Ozempic','Wegovy','Saxenda','Rybelsus'];
 const FUMO = ['Cigarro comum','Cigarro eletrônico (vape)','Narguilé','Charuto ou cachimbo'];
 const FREQ_ALC = ['Raramente','Fins de semana','Várias vezes por semana','Todos os dias'];
+const REMEDIOS = ['Losartana','Valsartana','Olmesartana','Enalapril','Captopril','Ramipril','Anlodipino','Nifedipino','Hidroclorotiazida','Clortalidona','Indapamida','Furosemida','Espironolactona','Atenolol','Propranolol','Carvedilol','Metoprolol (Selozok)','Bisoprolol','Nebivolol','Sacubitril + valsartana (Entresto)','Digoxina','Amiodarona','Isossorbida','Sinvastatina','Atorvastatina','Rosuvastatina','Ezetimiba','Ciprofibrato','Metformina','Glifage XR','Gliclazida','Glibenclamida','Glimepirida','Dapagliflozina (Forxiga)','Empagliflozina (Jardiance)','Sitagliptina (Januvia)','Vildagliptina (Galvus)','Linagliptina (Trayenta)','Insulina NPH','Insulina regular','Insulina glargina','Insulina asparte / lispro','Levotiroxina (Puran T4 / Euthyrox / Synthroid)','Metimazol (Tapazol)','Omeprazol','Pantoprazol','Esomeprazol','Domperidona','AAS (Aspirina)','Clopidogrel','Varfarina (Marevan)','Rivaroxabana (Xarelto)','Apixabana (Eliquis)','Dabigatrana (Pradaxa)','Edoxabana (Lixiana)','Enoxaparina (Clexane)','Sertralina','Fluoxetina','Escitalopram','Citalopram','Paroxetina','Venlafaxina','Desvenlafaxina (Pristiq)','Duloxetina','Bupropiona','Trazodona','Amitriptilina','Nortriptilina','Mirtazapina','Clonazepam (Rivotril)','Alprazolam','Diazepam','Lorazepam','Bromazepam','Zolpidem','Quetiapina','Risperidona','Olanzapina','Aripiprazol','Haloperidol','Lítio','Carbamazepina','Oxcarbazepina','Ácido valproico (Depakote)','Lamotrigina','Topiramato','Levetiracetam','Fenitoína','Fenobarbital','Gabapentina','Pregabalina (Lyrica)','Metilfenidato (Ritalina / Concerta)','Lisdexanfetamina (Venvanse)','Donepezila','Memantina','Levodopa (Prolopa / Sinemet)','Pramipexol','Prednisona','Prednisolona','Dexametasona','Hidrocortisona','Metotrexato','Hidroxicloroquina','Leflunomida','Alopurinol','Colchicina','Alendronato','Cálcio','Vitamina D','Vitamina B12','Ácido fólico','Sulfato ferroso','Dipirona','Paracetamol','Ibuprofeno','Nimesulida','Diclofenaco','Cetoprofeno','Naproxeno','Tramadol','Codeína','Morfina','Oxicodona','Ciclobenzaprina','Salbutamol (Aerolin)','Formoterol + budesonida (Alenia / Symbicort)','Salmeterol + fluticasona (Seretide)','Tiotrópio (Spiriva)','Montelucaste','Loratadina','Desloratadina','Fexofenadina (Allegra)','Anticoncepcional','Reposição hormonal','Finasterida','Dutasterida','Tansulosina','Oxibutinina','Sildenafila','Tadalafila'];
 const RELACAO = ['Filho(a)','Cônjuge','Pai ou mãe','Irmão(ã)','Cuidador(a)','Outro'];
 
 const $ = (s,el=document)=>el.querySelector(s);
@@ -299,6 +310,15 @@ function revela(q){
   requestAnimationFrame(()=>{const r=m.getBoundingClientRect(),t=q.getBoundingClientRect(),vh=innerHeight;
     const d=Math.min(r.bottom-(vh-24),t.top-16); if(d>0) scrollBy({top:d,behavior:'smooth'})});
 }
+/* Botões rápidos que preenchem o campo de data/hora da última dose */
+function dataCurta(dias){const d=new Date();d.setDate(d.getDate()-dias);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')}
+function quick(inp){
+  const ops=[['Hoje',()=>'hoje ('+dataCurta(0)+')'],['Ontem',()=>'ontem ('+dataCurta(1)+')'],['Há 2 a 6 dias',()=>'há 2 a 6 dias'],['Há 7 dias ou mais',()=>'há 7 dias ou mais']];
+  const box=h('div',{class:'quick',role:'group','aria-label':'Atalhos'});
+  const sync=()=>box.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(inp.value===ops[i][1]())));
+  ops.forEach(([t,f])=>{const b=h('button',{type:'button','aria-pressed':'false',text:t});b.onclick=e=>{e.preventDefault();inp.value=f();inp.classList.remove('bad');sync();save()};box.append(b)});
+  inp.addEventListener('input',sync); inp._sync=sync; return box;
+}
 function setYN(id,v){const q=document.getElementById('q-'+id); if(q) applyYN(q,v)}
 const yn = id => (document.getElementById('q-'+id)||{dataset:{}}).dataset.ans || '';
 const val = id => (document.getElementById(id)?.value||'').trim();
@@ -315,6 +335,7 @@ sId.append(
   ],{first:true,labels:['Paciente','Responsável']}),
   field('cirurgia','Qual cirurgia você vai fazer?',{area:true,req:true,hint:'Descreva com as suas palavras.'}),
   h('div',{class:'row2'},field('peso','Peso (kg)',{mode:'decimal',req:true,ac:'off'}),field('altura','Altura (cm)',{mode:'decimal',req:true,ac:'off'})),
+  h('p',{class:'aprox',text:'Pode ser aproximado.'}),
   h('p',{class:'calc',id:'imc',hidden:''})
 );
 
@@ -333,23 +354,32 @@ SAUDE.forEach(c=>{
 /* ---- 3. Medicamentos ---- */
 const sMed=$('#sec-med');
 const medList=h('div',{id:'medList',style:'display:flex;flex-direction:column;gap:10px'});
+document.body.append(h('datalist',{id:'lista-remedios'},...REMEDIOS.map(r=>h('option',{value:r}))));
 let medSeq=0;
 function addMed(n='',t=''){
   const k=++medSeq;
+  const tIn=Object.assign(h('input',{type:'text',id:'medt'+k,placeholder:'Ex.: hoje às 8h',enterkeyhint:'next',autocomplete:'off'}),{value:t});
   const row=h('div',{class:'med'},
-    h('label',{class:'f'},'Remédio e dose',Object.assign(h('input',{type:'text',id:'medn'+k,placeholder:'Ex.: Losartana 50mg',enterkeyhint:'next'}),{value:n})),
-    h('label',{class:'f'},'Última vez que tomou',Object.assign(h('input',{type:'text',id:'medt'+k,placeholder:'Ex.: hoje às 8h',enterkeyhint:'next'}),{value:t})),
+    h('label',{class:'f'},'Remédio e dose',Object.assign(h('input',{type:'text',id:'medn'+k,placeholder:'Ex.: Losartana 50mg',enterkeyhint:'next',list:'lista-remedios',autocomplete:'off'}),{value:n})),
+    h('label',{class:'f'},'Última vez que tomou',tIn,quick(tIn)),
     h('button',{type:'button',class:'x','aria-label':'Remover',text:'×'}));
   row.querySelector('.x').onclick=()=>{row.remove();if(!medList.children.length)addMed();save()};
   medList.append(row);
 }
 addMed();
 const addBtn=h('button',{type:'button',class:'add',text:'+ Adicionar outro remédio'}); addBtn.onclick=()=>{addMed();medList.lastChild.querySelector('input').focus()};
+/* Opção de mandar foto das caixas ou da receita em vez de digitar a lista */
+const fotoChips=chips('medfoto',['Prefiro mandar foto das caixas ou da receita']);
+const fotoNota=h('p',{class:'foto-nota',hidden:'',text:'Depois de enviar este formulário, mande a foto nessa mesma conversa do WhatsApp.'});
+const usaFoto=()=>picked('medfoto').length>0;
+function fotoSync(){const f=usaFoto();medList.hidden=f;addBtn.hidden=f;fotoNota.hidden=!f}
+fotoChips.addEventListener('click',fotoSync);
+function comAtalho(lab){lab.append(quick(lab.querySelector('input')));return lab}
 sMed.append(
-  question('med','Usou algum remédio nos últimos 10 dias?','Inclusive os que você não toma todo dia, como a cada 3 dias ou só quando precisa',[h('span',{class:'lbl',text:'Quais remédios usou nos últimos 10 dias?'}),medList,addBtn],{first:true}),
+  question('med','Usou algum remédio nos últimos 10 dias?','Inclusive os que você não toma todo dia, como a cada 3 dias ou só quando precisa',[h('span',{class:'lbl',text:'Quais remédios usou nos últimos 10 dias?'}),fotoChips,fotoNota,medList,addBtn],{first:true}),
   question('vit','Toma vitaminas, suplementos ou fitoterápicos?','Ex.: chás, cápsulas naturais, colágeno, ômega 3',[field('vit-txt','Quais?')]),
-  question('anticoag','Toma remédio para "afinar o sangue"?','Anticoagulantes ou antiagregantes. Ex.: AAS, clopidogrel, Xarelto, Eliquis, Marevan',[h('span',{class:'lbl',text:'Marque qual:'}),chips('anticoag',ANTICOAG),field('anticoag-outro','Outro (escreva)',{ph:'Opcional'}),field('anticoag-ult','Quando tomou a última dose?',{ph:'Ex.: ontem à noite'})]),
-  question('caneta','Usa caneta ou remédio para emagrecer?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data com dia e mês da última aplicação ou comprimido',{ph:'Ex.: 26/11'})])
+  question('anticoag','Toma remédio para "afinar o sangue"?','Anticoagulantes ou antiagregantes. Ex.: AAS, clopidogrel, Xarelto, Eliquis, Marevan',[h('span',{class:'lbl',text:'Marque qual:'}),chips('anticoag',ANTICOAG),field('anticoag-outro','Outro (escreva)',{ph:'Opcional'}),comAtalho(field('anticoag-ult','Quando tomou a última dose?',{ph:'Ex.: ontem à noite'}))]),
+  question('caneta','Usa caneta ou remédio para emagrecer?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),comAtalho(field('caneta-ult','Data com dia e mês da última aplicação ou comprimido',{ph:'Ex.: 26/11'}))])
 );
 
 /* ---- 4. Cirurgias e anestesias anteriores ---- */
@@ -406,6 +436,13 @@ const allYN=()=>[...document.querySelectorAll('.q[data-yn]')].filter(visible);
 function progress(){
   const qs=allYN(), fs=reqFields(); const total=qs.length+fs.length;
   const done=qs.filter(q=>q.dataset.ans).length+fs.filter(f=>f.value.trim()).length;
+  /* Sinal de concluído em cada seção com perguntas obrigatórias */
+  document.querySelectorAll('section.card').forEach(sec=>{const no=sec.querySelector(':scope > .sh .no');if(!no)return;
+    let ok=null;
+    if(sec.classList.contains('guide')) ok=$('#ciente').checked;
+    else{const q=[...sec.querySelectorAll('.q[data-yn]')].filter(visible),f=[...sec.querySelectorAll('[data-req]')].filter(visible);
+      if(q.length+f.length) ok=q.every(x=>x.dataset.ans)&&f.every(x=>x.value.trim())}
+    no.classList.toggle('ok',!!ok)});
   const pb=$('#pbar'),pt=$('#ptxt'); if(pb)pb.style.width=(total?done/total*100:0)+'%'; if(pt)pt.textContent=done+' de '+total;
 }
 
@@ -435,7 +472,9 @@ function load(){
 }
 document.addEventListener('input',e=>{e.target.classList.remove('bad');if(e.target.tagName==='TEXTAREA')cresce(e.target);if(e.target.id==='peso'||e.target.id==='altura')imc();save()});
 $('#ciente').addEventListener('change',save);
-load(); progress();
+load(); fotoSync(); document.querySelectorAll('input').forEach(i=>i._sync&&i._sync()); progress();
+/* Pedido de ligação, para quem tem dificuldade com o formulário */
+$('#telBtn').href='https://wa.me/'+waNumber()+'?text='+encodeURIComponent('Olá, Dr. Tiago. Prefiro conversar por telefone sobre a avaliação pré-anestésica.');
 document.querySelectorAll('#form textarea').forEach(t=>{if(t.value&&visible(t))cresce(t)});
 
 /* ---- Mensagem no formato da equipe ---- */
@@ -465,7 +504,8 @@ function buildMsg(){
   const ap=apList(); L.push('AP: '+(ap.length?ap.join(', '):'nega comorbidades'));
   L.push(yn('ativ')==='sim'?'CF: pratica atividade física regularmente':(yn('func')==='sim'?'CF: sedentário, sobe 2 lances de escada sem parar (> 4 METs)':'CF: sedentário, NÃO sobe 2 lances de escada sem parar (< 4 METs)'));
   const muc=[];
-  if(yn('med')==='sim')[...medList.querySelectorAll('.med')].forEach(r=>{const[n,t]=r.querySelectorAll('input');if(n.value.trim())muc.push(n.value.trim()+ult(t.value.trim()))});
+  if(yn('med')==='sim'&&usaFoto())muc.push('vai enviar foto das caixas/receita');
+  else if(yn('med')==='sim')[...medList.querySelectorAll('.med')].forEach(r=>{const[n,t]=r.querySelectorAll('input');if(n.value.trim())muc.push(n.value.trim()+ult(t.value.trim()))});
   if(yn('vit')==='sim')muc.push('suplementos: '+(val('vit-txt')||'não especificou'));
   L.push('MUC: '+(muc.length?muc.join(', '):(yn('med')==='sim'?'usa, mas não listou':'nega')));
   if(yn('anticoag')==='sim'){const x=picked('anticoag');if(val('anticoag-outro'))x.push(val('anticoag-outro'));L.push('Anticoag/antiagreg: '+(x.join(', ')||'não especificou')+ult(val('anticoag-ult')))}
@@ -501,7 +541,7 @@ $('#form').addEventListener('submit',e=>{
   err.hidden=true;
   const msg=buildMsg(); const num=waNumber();
   const url='https://wa.me/'+num+'?text='+encodeURIComponent(msg);
-  $('#waLink').href=url; $('#preview').textContent=msg;
+  $('#waLink').href=url; $('#preview').textContent=msg; $('#lembraFoto').hidden=!(yn('med')==='sim'&&usaFoto());
   $('#done').hidden=false; $('#done').scrollIntoView({behavior:'smooth',block:'start'});
   /* Abre o WhatsApp direto; se o navegador bloquear a nova aba, abre na mesma */
   const w=window.open(url,'_blank'); if(w) w.opener=null; else location.href=url;
