@@ -7,156 +7,176 @@
 <meta name="description" content="Avaliação pré-anestésica · Dr. Tiago Watanabe Yao">
 <title>Avaliação Pré-Anestésica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <style>
-/* Layout: uma coluna estreita, cartões por seção, perguntas de duas opções que abrem detalhes; barra de progresso fixa no topo */
+/* Layout: folha clínica em coluna única; cabeçalho institucional com filete; seções numeradas 01–07 separadas por linhas finas; sem sombras nem ornamentos */
 :root{
-  --bg:#EEF2F1; --surface:#FFFFFF; --ink:#162B33; --muted:#566A70; --line:#D4DDDC;
-  --accent:#145F66; --accent-ink:#FFFFFF; --accent-soft:#E0EEEC; --warn:#A6461A; --warn-soft:#FBEAE1;
-  --font-body:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --font-head:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --bg:#F4F6F8; --sheet:#FFFFFF; --ink:#0F1D2C; --body:#2C3A48; --muted:#667585; --line:#DFE4EA; --line-2:#C9D1DA;
+  --navy:#16365A; --navy-ink:#FFFFFF; --tint:#F1F5F9; --focus:#2F6FB0;
+  --warn:#B4441A; --warn-soft:#FCEDE6;
+  --font-ui:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-title:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0D181B; --surface:#142328; --ink:#E4ECEC; --muted:#94A8AB; --line:#2A3C41;
-  --accent:#5BB8BC; --accent-ink:#06282B; --accent-soft:#173739; --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}}
+  --bg:#0B1118; --sheet:#111A24; --ink:#EAF0F6; --body:#C9D3DD; --muted:#8D9BAA; --line:#223040; --line-2:#2E3E50;
+  --navy:#8DB6E2; --navy-ink:#0B1520; --tint:#162231; --focus:#8DB6E2;
+  --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0D181B; --surface:#142328; --ink:#E4ECEC; --muted:#94A8AB; --line:#2A3C41;
-  --accent:#5BB8BC; --accent-ink:#06282B; --accent-soft:#173739; --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}
+  --bg:#0B1118; --sheet:#111A24; --ink:#EAF0F6; --body:#C9D3DD; --muted:#8D9BAA; --line:#223040; --line-2:#2E3E50;
+  --navy:#8DB6E2; --navy-ink:#0B1520; --tint:#162231; --focus:#8DB6E2;
+  --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}
 
 *{box-sizing:border-box}
 html,body{margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-h1,h2{font-family:var(--font-head);text-wrap:balance;margin:0;font-weight:700}
-h1{font-size:1.95rem;line-height:1.1}
-h2{font-size:1.4rem;line-height:1.2}
-.muted{color:var(--muted)}
+body{background:var(--bg);color:var(--body);font-family:var(--font-ui);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.page{max-width:680px;margin:0 auto}
 p{margin:0}
+.muted{color:var(--muted)}
 
-.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:flex;align-items:center;gap:12px}
-.bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
-.progress small{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;white-space:nowrap}
+/* ---------- Cabeçalho ---------- */
+.top{padding:28px 0 0}
+.id{display:flex;flex-direction:column;gap:2px;padding-bottom:18px;border-bottom:2px solid var(--navy)}
+.id .nm{font-family:var(--font-title);font-weight:500;font-size:1.35rem;color:var(--ink);line-height:1.25}
+.id .sp{font-size:.9rem;color:var(--body)}
+.id .reg{font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-top:4px}
+.titleblock{padding:28px 0 8px;display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+h1{font-family:var(--font-title);font-weight:400;font-size:clamp(2rem,7.4vw,2.6rem);line-height:1.08;letter-spacing:-.015em;color:var(--ink);margin:0;text-wrap:balance}
+.lead{font-size:1rem;color:var(--body);max-width:56ch}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 28px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font-size:.92rem;color:var(--ink);font-weight:500}
+@media (max-width:480px){.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}.facts dd{font-size:.84rem;line-height:1.35}}
 
-header.intro{display:flex;flex-direction:column;gap:12px;padding-top:24px}
-.brand{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.brand .nm{font-family:var(--font-head);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:.005em}
-.brand .sp{font-size:.95rem;color:var(--muted);font-style:italic}
-.brand .reg{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;margin-top:4px}
-.greet{font-size:1.02rem}
+/* ---------- Seções ---------- */
+main{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.sh{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sh .no{font-size:.78rem;font-weight:600;letter-spacing:.08em;color:var(--navy);font-variant-numeric:tabular-nums}
+.sh h2{font-family:var(--font-ui);font-weight:600;font-size:1.12rem;line-height:1.3;color:var(--ink);margin:0;min-width:0}
+.sh p{grid-column:2;font-size:.9rem;color:var(--muted);margin-top:4px}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
-.card > h2{display:flex;align-items:baseline;gap:10px}
-.card > h2 .n{font-size:1.05rem;color:var(--muted);font-weight:600;font-variant-numeric:lining-nums}
-
-label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;min-width:0}
-label.f .hint{font-weight:400;color:var(--muted);font-size:.9rem}
-input[type=text],input[type=number],input[type=tel],textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:500;color:var(--ink);min-width:0;font-size:.95rem}
+label.f .hint{font-weight:400;color:var(--muted);font-size:.86rem;margin-top:-2px}
+input[type=text],input[type=number],input[type=tel],textarea{width:100%;font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:var(--sheet);border:1px solid var(--line-2);border-radius:6px;padding:11px 12px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:88px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+input:focus,textarea:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 20%,transparent)}
 input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
-textarea{min-height:84px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.calc{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
 
-.q{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
-.q.first{border-top:0;padding-top:0}
-.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.qhead .qt{font-weight:600;flex:1 1 200px;min-width:0}
-.qhead .qt small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:2px}
-.yn{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-.yn button{font:inherit;font-weight:600;min-width:70px;padding:9px 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
-.yn button + button{border-left:1.5px solid var(--line)}
-.yn button[aria-pressed=true][data-v=nao]{background:var(--ink);color:var(--surface)}
-.yn button[aria-pressed=true][data-v=sim]{background:var(--accent);color:var(--accent-ink)}
-.yn.neutral button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+/* Pergunta */
+.q{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.q.first,.sh + .q{border-top:0;padding-top:0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+.qhead .qt{font-weight:500;color:var(--ink);flex:1 1 220px;min-width:0;line-height:1.4}
+.qhead .qt small{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:3px;line-height:1.45}
+.yn{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex:none;background:var(--sheet)}
+.yn button{font:inherit;font-size:.92rem;font-weight:500;min-width:72px;padding:8px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.yn button + button{border-left:1px solid var(--line-2)}
+.yn button:hover{background:var(--tint)}
+.yn button[aria-pressed=true]{background:var(--navy);color:var(--navy-ink)}
 .q.missing > .qhead .yn{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
-.more{display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--accent-soft);border-radius:10px}
-.more .q{border-top-color:color-mix(in srgb,var(--accent) 22%,transparent)}
-.lbl{font-size:.92rem;color:var(--muted)}
+.more{display:flex;flex-direction:column;gap:14px;padding:14px 16px;background:var(--tint);border-radius:6px;border-left:2px solid var(--navy)}
+.more .q{border-top-color:var(--line-2)}
+.lbl{font-size:.84rem;font-weight:500;color:var(--muted);letter-spacing:.01em}
 
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:.95rem;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
-.chip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--muted);flex:none}
-.chip[aria-pressed=true]{border-color:var(--accent);font-weight:600}
-.chip[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
-.chips.single .chip::before{border-radius:99px}
+/* Opções */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.9rem;padding:7px 12px 7px 9px;border-radius:6px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left;line-height:1.3;transition:border-color .15s,background .15s}
+.chip::before{content:"";width:15px;height:15px;border-radius:3px;border:1.5px solid var(--muted);flex:none;background:var(--sheet) center/11px no-repeat}
+.chips.single .chip::before{border-radius:50%}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 7%,var(--sheet))}
+.chip[aria-pressed=true]::before{background-color:var(--navy);border-color:var(--navy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2L9.5 3.6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
-.med{display:grid;grid-template-columns:1.2fr 1fr auto;gap:8px;align-items:end}
-.med .x{font:inherit;border:0;background:transparent;color:var(--muted);padding:10px 6px;cursor:pointer;font-size:1.3rem;line-height:1}
-.add{font:inherit;font-weight:600;color:var(--accent);background:transparent;border:1.5px dashed var(--accent);border-radius:10px;padding:10px;cursor:pointer}
-@media (max-width:460px){.med{grid-template-columns:1fr auto}.med label:nth-child(2){grid-column:1/2}}
+/* Remédios */
+.med{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.med .x{font:inherit;border:1px solid transparent;background:transparent;color:var(--muted);width:40px;height:44px;cursor:pointer;font-size:1.3rem;line-height:1;border-radius:6px}
+.med .x:hover{border-color:var(--line-2)}
+.add{font:inherit;font-size:.92rem;font-weight:500;color:var(--navy);background:transparent;border:1px dashed var(--line-2);border-radius:6px;padding:10px;cursor:pointer;text-align:left}
+.add:hover{border-color:var(--navy)}
+@media (max-width:480px){.med{grid-template-columns:1fr auto}.med label:nth-child(2){grid-column:1/2}}
 
-.guide{background:var(--ink);color:var(--surface);border:0}
-.guide h2,.guide h3{color:var(--surface)}
-.guide h3{font-family:var(--font-head);font-size:1.25rem;margin:6px 0 0;font-weight:700}
-.guide ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
-.guide ul.times li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
-.guide .big{font-family:var(--font-head);font-weight:700;font-size:2rem;line-height:1;text-align:center;font-variant-numeric:lining-nums tabular-nums}
-.guide .big small{display:block;font-family:var(--font-body);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.8;margin-top:2px}
-.guide ul.tips{gap:8px}
-.guide ul.tips li{padding-left:18px;position:relative}
-.guide ul.tips li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--surface);opacity:.7}
-.guide hr{border:0;border-top:1px solid color-mix(in srgb,var(--surface) 25%,transparent);margin:2px 0;width:100%}
-.ack{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
-.ack input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:1px}
+/* ---------- Orientações ---------- */
+.guide{border-top:3px solid var(--navy)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.times > div{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.times > div + div{border-left:1px solid var(--line)}
+.times dt{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.times .val{font-family:var(--font-title);font-weight:400;font-size:2.1rem;line-height:1.05;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.times .val small{font-family:var(--font-ui);font-size:.9rem;color:var(--muted);margin-left:3px}
+.times dd{margin:0;font-size:.86rem;line-height:1.4;color:var(--body)}
+@media (max-width:520px){.times{grid-template-columns:1fr}.times > div{display:grid;grid-template-columns:76px 1fr;column-gap:12px;align-items:center}.times > div + div{border-left:0;border-top:1px solid var(--line)}.times .val{grid-row:1/3}.times dt{align-self:end}.times dd{align-self:start}}
+.note{font-size:.92rem;color:var(--body);padding:12px 14px;background:var(--tint);border-radius:6px}
+.note b{color:var(--ink);font-weight:600}
+.ack{display:flex;gap:12px;align-items:flex-start;font-weight:500;color:var(--ink);cursor:pointer;padding-top:4px}
+.ack input{width:20px;height:20px;accent-color:var(--navy);flex:none;margin:2px 0 0}
 
-.send{font:inherit;font-weight:700;font-size:1.1rem;width:100%;padding:16px;border-radius:12px;border:0;background:#1F8A4C;color:#fff;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px}
-.send svg{width:22px;height:22px;fill:currentColor}
-.err{color:var(--warn);font-weight:600;text-align:center}
-.done{display:flex;flex-direction:column;gap:12px}
-.done a.btn{display:block;text-align:center;font-weight:700;padding:14px;border-radius:12px;background:#1F8A4C;color:#fff;text-decoration:none}
-.done pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font-body);font-size:.9rem;max-height:320px;overflow:auto;margin:0}
-.ghost{font:inherit;font-weight:600;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.foot{font-size:.85rem;color:var(--muted);text-align:center}
-button:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+/* ---------- Envio ---------- */
+.send{font:inherit;font-size:1.02rem;font-weight:600;width:100%;padding:16px;border-radius:8px;border:0;background:var(--navy);color:var(--navy-ink);cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;transition:filter .15s}
+.send:hover{filter:brightness(1.08)}
+.send svg{width:20px;height:20px;fill:currentColor}
+.err{color:var(--warn);font-weight:500;text-align:center;font-size:.95rem}
+.done{border-top:3px solid #1E8B50}
+.done a.btn{display:block;text-align:center;font-weight:600;padding:14px;border-radius:8px;background:#1E8B50;color:#fff;text-decoration:none}
+.done pre{white-space:pre-wrap;word-break:break-word;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-family:var(--font-ui);font-size:.85rem;max-height:320px;overflow:auto;margin:0}
+.ghost{font:inherit;font-weight:500;padding:12px;border-radius:8px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);cursor:pointer}
+.foot{font-size:.8rem;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px solid var(--line)}
+button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="wrap">
-
-  <header class="intro">
-    <div class="brand">
+<div class="page">
+  <header class="top">
+    <div class="id">
       <div class="nm">Dr. Tiago Watanabe Yao</div>
       <div class="sp">Médico anestesiologista pelo Hospital das Clínicas da FMUSP</div>
       <div class="reg">CRM-SP 218884 · RQE 136506</div>
     </div>
-    <h1>Avaliação pré-anestésica</h1>
-    <p class="greet">Olá! Sou o Dr. Tiago e serei o seu anestesista. Estas perguntas me ajudam a cuidar de você com segurança.</p>
-    <p class="muted">Leva cerca de 5 minutos e, na maioria das perguntas, basta tocar em uma opção. No final, suas respostas chegam para mim pelo WhatsApp.</p>
+    <div class="titleblock">
+      <span class="eyebrow">Questionário pré-operatório</span>
+      <h1>Avaliação pré-anestésica</h1>
+      <p class="lead">Olá! Sou o Dr. Tiago e serei o seu anestesista. Estas perguntas me ajudam a cuidar de você com segurança.</p>
+      <dl class="facts">
+        <div><dt>Tempo</dt><dd>Cerca de 5 minutos</dd></div>
+        <div><dt>Formato</dt><dd>Respostas por toque</dd></div>
+        <div><dt>Envio</dt><dd>Pelo WhatsApp</dd></div>
+      </dl>
+    </div>
   </header>
 
   <form id="form" novalidate>
-    <div class="wrap">
+    <main>
       <section class="card" id="sec-id">
-        <h2><span class="n">1</span>Sobre você e a cirurgia</h2>
+        <div class="sh"><span class="no">01</span><h2>Sobre você e a cirurgia</h2></div>
       </section>
 
       <section class="card" id="sec-saude">
-        <h2><span class="n">2</span>Sua saúde</h2>
-        <p class="muted">Você tem ou já teve algum destes problemas?</p>
+        <div class="sh"><span class="no">02</span><h2>Sua saúde</h2><p>Você tem ou já teve algum destes problemas?</p></div>
       </section>
 
       <section class="card" id="sec-med">
-        <h2><span class="n">3</span>Medicamentos</h2>
+        <div class="sh"><span class="no">03</span><h2>Medicamentos</h2></div>
       </section>
 
       <section class="card" id="sec-cir">
-        <h2><span class="n">4</span>Cirurgias e anestesias anteriores</h2>
+        <div class="sh"><span class="no">04</span><h2>Cirurgias e anestesias anteriores</h2></div>
       </section>
 
       <section class="card" id="sec-hab">
-        <h2><span class="n">5</span>Hábitos e alergias</h2>
+        <div class="sh"><span class="no">05</span><h2>Hábitos e alergias</h2></div>
       </section>
 
       <section class="card">
-        <h2><span class="n">6</span>Acompanhante</h2>
-        <p class="muted">Quem vai acompanhar você no hospital? Durante a cirurgia, posso conversar com essa pessoa e mandar notícias por mensagem.</p>
+        <div class="sh"><span class="no">06</span><h2>Acompanhante</h2><p>Quem vai acompanhar você no hospital? Durante a cirurgia, posso conversar com essa pessoa e mandar notícias por mensagem.</p></div>
         <label class="f">Nome do acompanhante
           <input type="text" id="acomp-nome" autocomplete="off">
         </label>
@@ -166,7 +186,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(-
       </section>
 
       <section class="card">
-        <h2><span class="n">7</span>Algo mais?</h2>
+        <div class="sh"><span class="no">07</span><h2>Algo mais?</h2></div>
         <label class="f">Tem alguma dúvida, medo ou algo que queira me contar?
           <span class="hint">Opcional.</span>
           <textarea id="duvidas"></textarea>
@@ -174,28 +194,24 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(-
       </section>
 
       <section class="card guide">
-        <h2>Orientações para amanhã</h2>
-        <ul class="times">
-          <li><span class="big">8h<small>comida</small></span><span>Fique <b>8 horas sem comer</b> nada antes da cirurgia.</span></li>
-          <li><span class="big">2h<small>água</small></span><span>Água pode ser tomada até <b>2 horas antes</b>. Depois disso, nada pela boca.</span></li>
-          <li><span class="big">2h<small>antes</small></span><span>Chegue ao hospital para a internação <b>2 horas antes</b> do horário da cirurgia.</span></li>
-        </ul>
-        <hr>
-        <h3>Lembrete</h3>
-        <ul class="tips">
-          <li>Traga um documento com foto, seus exames e a lista dos seus remédios.</li>
-        </ul>
+        <div class="sh"><span class="no">—</span><h2>Orientações para amanhã</h2></div>
+        <dl class="times">
+          <div><dt>Jejum de comida</dt><span class="val">8<small>h</small></span><dd>Fique <b>8 horas sem comer</b> nada antes da cirurgia.</dd></div>
+          <div><dt>Água</dt><span class="val">2<small>h</small></span><dd>Pode tomar água até <b>2 horas antes</b>. Depois, nada pela boca.</dd></div>
+          <div><dt>Internação</dt><span class="val">2<small>h</small></span><dd>Chegue ao hospital <b>2 horas antes</b> do horário da cirurgia.</dd></div>
+        </dl>
+        <p class="note"><b>Lembrete:</b> traga um documento com foto, seus exames e a lista dos seus remédios.</p>
         <label class="ack"><input type="checkbox" id="ciente"> Li e entendi as orientações de jejum e internação.</label>
       </section>
 
       <p class="err" id="err" hidden></p>
       <button type="submit" class="send" id="sendBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.100 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-        Enviar pelo WhatsApp
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Enviar respostas pelo WhatsApp
       </button>
 
       <section class="card done" id="done" hidden>
-        <h2>Obrigado!</h2>
+        <div class="sh"><span class="no">✓</span><h2>Obrigado!</h2></div>
         <p>Toque no botão abaixo para abrir o WhatsApp com suas respostas prontas e depois toque em <b>enviar</b>. Vou ler suas respostas e, se precisar, entro em contato.</p>
         <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
         <p class="muted">Se o WhatsApp não abrir, copie a mensagem e envie para (11) 99258-2328.</p>
@@ -203,7 +219,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(-
         <pre id="preview"></pre>
       </section>
       <p class="foot">Suas respostas não ficam guardadas em nenhum servidor. Elas vão somente na mensagem que você envia.</p>
-    </div>
+    </main>
   </form>
 </div>
 
