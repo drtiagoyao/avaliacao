@@ -212,7 +212,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
 
       <section class="card done" id="done" hidden>
         <div class="sh"><span class="no">✓</span><h2>Obrigado!</h2></div>
-        <p>Toque no botão abaixo para abrir o WhatsApp com suas respostas prontas e depois toque em <b>enviar</b>. Vou ler suas respostas e, se precisar, entro em contato.</p>
+        <p>O WhatsApp vai abrir com suas respostas prontas. Lá, é só tocar em <b>enviar</b>. Se não abrir, toque no botão abaixo. Vou ler suas respostas e, se precisar, entro em contato.</p>
         <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
         <p class="muted">Se o WhatsApp não abrir, copie a mensagem e envie para (11) 99258-2328.</p>
         <button type="button" class="ghost" id="copyBtn">Copiar mensagem</button>
@@ -421,8 +421,10 @@ function snapshot(){
 }
 function save(){progress();confere();try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
 /* Depois de uma tentativa de envio, some o aviso quando não houver mais nada faltando */
+const faltaTxt = n => n===1 ? 'Falta 1 resposta. Ela está marcada em laranja.' : 'Faltam '+n+' respostas. Elas estão marcadas em laranja.';
 function confere(){const err=$('#err');if(err.hidden)return;
-  if(![...document.querySelectorAll('.q.missing,.bad')].some(visible)) err.hidden=true}
+  const n=[...document.querySelectorAll('.q.missing,.bad')].filter(visible).length;
+  if(n) err.textContent=faltaTxt(n); else err.hidden=true}
 function load(){
   let s; try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){} if(!s)return;
   Object.entries(s.f||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
@@ -491,15 +493,18 @@ function waNumber(){const x=(location.hash||'').replace(/\D/g,'');return x.lengt
 
 $('#form').addEventListener('submit',e=>{
   e.preventDefault();
-  let first=null;
-  reqFields().forEach(f=>{const bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad&&!first)first=f});
-  allYN().forEach(q=>{if(!q.dataset.ans){q.classList.add('missing');if(!first)first=q}});
+  let first=null, n=0;
+  reqFields().forEach(f=>{const bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad){n++;if(!first)first=f}});
+  allYN().forEach(q=>{if(!q.dataset.ans){q.classList.add('missing');n++;if(!first)first=q}});
   const err=$('#err');
-  if(first){err.hidden=false;err.textContent='Faltam algumas respostas. Elas estão marcadas em laranja.';first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(first){err.hidden=false;err.textContent=faltaTxt(n);first.scrollIntoView({behavior:'smooth',block:'center'});return}
   err.hidden=true;
   const msg=buildMsg(); const num=waNumber();
-  $('#waLink').href='https://wa.me/'+num+'?text='+encodeURIComponent(msg); $('#preview').textContent=msg;
+  const url='https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+  $('#waLink').href=url; $('#preview').textContent=msg;
   $('#done').hidden=false; $('#done').scrollIntoView({behavior:'smooth',block:'start'});
+  /* Abre o WhatsApp direto; se o navegador bloquear a nova aba, abre na mesma */
+  const w=window.open(url,'_blank'); if(w) w.opener=null; else location.href=url;
 });
 $('#copyBtn').addEventListener('click',()=>{
   const t=$('#preview').textContent; const b=$('#copyBtn');
