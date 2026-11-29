@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Avaliação pré-anestésica · Dr. Tiago Watanabe Yao">
+<title>Avaliação Pré-Anestésica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap">
+<style>
+/* Layout: uma coluna estreita, cartões por seção, perguntas de duas opções que abrem detalhes; barra de progresso fixa no topo */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --ink:#162B33; --muted:#566A70; --line:#D4DDDC;
+  --accent:#145F66; --accent-ink:#FFFFFF; --accent-soft:#E0EEEC; --warn:#A6461A; --warn-soft:#FBEAE1;
+  --font-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-head:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D181B; --surface:#142328; --ink:#E4ECEC; --muted:#94A8AB; --line:#2A3C41;
+  --accent:#5BB8BC; --accent-ink:#06282B; --accent-soft:#173739; --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D181B; --surface:#142328; --ink:#E4ECEC; --muted:#94A8AB; --line:#2A3C41;
+  --accent:#5BB8BC; --accent-ink:#06282B; --accent-soft:#173739; --warn:#F09A6E; --warn-soft:#3A2219; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2{font-family:var(--font-head);text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:1.95rem;line-height:1.1}
+h2{font-size:1.4rem;line-height:1.2}
+.muted{color:var(--muted)}
+p{margin:0}
+
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.progress small{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem;white-space:nowrap}
+
+header.intro{display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.brand{display:flex;flex-direction:column;gap:2px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand .nm{font-family:var(--font-head);font-weight:600;font-size:1.75rem;line-height:1.1;letter-spacing:.005em}
+.brand .sp{font-size:.95rem;color:var(--muted);font-style:italic}
+.brand .reg{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;margin-top:4px}
+.greet{font-size:1.02rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.card > h2{display:flex;align-items:baseline;gap:10px}
+.card > h2 .n{font-size:1.05rem;color:var(--muted);font-weight:600;font-variant-numeric:lining-nums}
+
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;min-width:0}
+label.f .hint{font-weight:400;color:var(--muted);font-size:.9rem}
+input[type=text],input[type=number],input[type=tel],textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.q{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.q.first{border-top:0;padding-top:0}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.qhead .qt{font-weight:600;flex:1 1 200px;min-width:0}
+.qhead .qt small{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:2px}
+.yn{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.yn button{font:inherit;font-weight:600;min-width:70px;padding:9px 14px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.yn button + button{border-left:1.5px solid var(--line)}
+.yn button[aria-pressed=true][data-v=nao]{background:var(--ink);color:var(--surface)}
+.yn button[aria-pressed=true][data-v=sim]{background:var(--accent);color:var(--accent-ink)}
+.yn.neutral button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.q.missing > .qhead .yn{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.more{display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--accent-soft);border-radius:10px}
+.more .q{border-top-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.lbl{font-size:.92rem;color:var(--muted)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.chip::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--muted);flex:none}
+.chip[aria-pressed=true]{border-color:var(--accent);font-weight:600}
+.chip[aria-pressed=true]::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--surface)}
+.chips.single .chip::before{border-radius:99px}
+
+.med{display:grid;grid-template-columns:1.2fr 1fr auto;gap:8px;align-items:end}
+.med .x{font:inherit;border:0;background:transparent;color:var(--muted);padding:10px 6px;cursor:pointer;font-size:1.3rem;line-height:1}
+.add{font:inherit;font-weight:600;color:var(--accent);background:transparent;border:1.5px dashed var(--accent);border-radius:10px;padding:10px;cursor:pointer}
+@media (max-width:460px){.med{grid-template-columns:1fr auto}.med label:nth-child(2){grid-column:1/2}}
+
+.guide{background:var(--ink);color:var(--surface);border:0}
+.guide h2,.guide h3{color:var(--surface)}
+.guide h3{font-family:var(--font-head);font-size:1.25rem;margin:6px 0 0;font-weight:700}
+.guide ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.guide ul.times li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.guide .big{font-family:var(--font-head);font-weight:700;font-size:2rem;line-height:1;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.guide .big small{display:block;font-family:var(--font-body);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;opacity:.8;margin-top:2px}
+.guide ul.tips{gap:8px}
+.guide ul.tips li{padding-left:18px;position:relative}
+.guide ul.tips li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--surface);opacity:.7}
+.guide hr{border:0;border-top:1px solid color-mix(in srgb,var(--surface) 25%,transparent);margin:2px 0;width:100%}
+.ack{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.ack input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:1px}
+
+.send{font:inherit;font-weight:700;font-size:1.1rem;width:100%;padding:16px;border-radius:12px;border:0;background:#1F8A4C;color:#fff;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px}
+.send svg{width:22px;height:22px;fill:currentColor}
+.err{color:var(--warn);font-weight:600;text-align:center}
+.done{display:flex;flex-direction:column;gap:12px}
+.done a.btn{display:block;text-align:center;font-weight:700;padding:14px;border-radius:12px;background:#1F8A4C;color:#fff;text-decoration:none}
+.done pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--font-body);font-size:.9rem;max-height:320px;overflow:auto;margin:0}
+.ghost{font:inherit;font-weight:600;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.foot{font-size:.85rem;color:var(--muted);text-align:center}
+button:focus-visible,.chip:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="intro">
+    <div class="brand">
+      <div class="nm">Dr. Tiago Watanabe Yao</div>
+      <div class="sp">Médico anestesiologista pelo Hospital das Clínicas da FMUSP</div>
+      <div class="reg">CRM-SP 218884 · RQE 136506</div>
+    </div>
+    <h1>Avaliação pré-anestésica</h1>
+    <p class="greet">Olá! Sou o Dr. Tiago e serei o seu anestesista. Estas perguntas me ajudam a cuidar de você com segurança.</p>
+    <p class="muted">Leva cerca de 5 minutos e, na maioria das perguntas, basta tocar em uma opção. No final, suas respostas chegam para mim pelo WhatsApp.</p>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="wrap">
+      <section class="card" id="sec-id">
+        <h2><span class="n">1</span>Sobre você e a cirurgia</h2>
+      </section>
+
+      <section class="card" id="sec-saude">
+        <h2><span class="n">2</span>Sua saúde</h2>
+        <p class="muted">Você tem ou já teve algum destes problemas?</p>
+      </section>
+
+      <section class="card" id="sec-med">
+        <h2><span class="n">3</span>Medicamentos</h2>
+      </section>
+
+      <section class="card" id="sec-cir">
+        <h2><span class="n">4</span>Cirurgias e anestesias anteriores</h2>
+      </section>
+
+      <section class="card" id="sec-hab">
+        <h2><span class="n">5</span>Hábitos e alergias</h2>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">6</span>Acompanhante</h2>
+        <p class="muted">Quem vai acompanhar você no hospital? Durante a cirurgia, posso conversar com essa pessoa e mandar notícias por mensagem.</p>
+        <label class="f">Nome do acompanhante
+          <input type="text" id="acomp-nome" autocomplete="off">
+        </label>
+        <label class="f">Telefone (WhatsApp)
+          <input type="text" id="acomp-tel" inputmode="tel" placeholder="(11) 99999-9999">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2><span class="n">7</span>Algo mais?</h2>
+        <label class="f">Tem alguma dúvida, medo ou algo que queira me contar?
+          <span class="hint">Opcional.</span>
+          <textarea id="duvidas"></textarea>
+        </label>
+      </section>
+
+      <section class="card guide">
+        <h2>Orientações para amanhã</h2>
+        <ul class="times">
+          <li><span class="big">8h<small>comida</small></span><span>Fique <b>8 horas sem comer</b> nada antes da cirurgia.</span></li>
+          <li><span class="big">2h<small>água</small></span><span>Água pode ser tomada até <b>2 horas antes</b>. Depois disso, nada pela boca.</span></li>
+          <li><span class="big">2h<small>antes</small></span><span>Chegue ao hospital para a internação <b>2 horas antes</b> do horário da cirurgia.</span></li>
+        </ul>
+        <hr>
+        <h3>Lembrete</h3>
+        <ul class="tips">
+          <li>Traga um documento com foto, seus exames e a lista dos seus remédios.</li>
+        </ul>
+        <label class="ack"><input type="checkbox" id="ciente"> Li e entendi as orientações de jejum e internação.</label>
+      </section>
+
+      <p class="err" id="err" hidden></p>
+      <button type="submit" class="send" id="sendBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.100 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+
+      <section class="card done" id="done" hidden>
+        <h2>Obrigado!</h2>
+        <p>Toque no botão abaixo para abrir o WhatsApp com suas respostas prontas e depois toque em <b>enviar</b>. Vou ler suas respostas e, se precisar, entro em contato.</p>
+        <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <p class="muted">Se o WhatsApp não abrir, copie a mensagem e envie para (11) 99258-2328.</p>
+        <button type="button" class="ghost" id="copyBtn">Copiar mensagem</button>
+        <pre id="preview"></pre>
+      </section>
+      <p class="foot">Suas respostas não ficam guardadas em nenhum servidor. Elas vão somente na mensagem que você envia.</p>
+    </div>
+  </form>
+</div>
+
+<script>
+/* ===== Configuração =====
+   Número do WhatsApp que recebe as respostas (DDI + DDD + número, só dígitos).
+   Também pode ser trocado pelo link: ...#5511999998888 */
+const WHATSAPP_NUMERO = "5511992582328";
+
+/* Cada opção: [texto para o paciente, abreviação na mensagem] */
+const SAUDE = [
+  {id:'cardio', q:'Doenças do coração ou pressão?', ex:'Ex.: pressão alta, infarto, angina ou dor no peito, arritmia, cateterismo ou angioplastia, problema de válvula, marcapasso', r:'cardíaca', ops:[['Pressão alta','HAS'],['Infarto','IAM prévio'],['Angina ou dor no peito','angina'],['Arritmia','arritmia'],['Angioplastia ou cateterismo','angioplastia/CATE prévio'],['Valvopatia (doença nas válvulas)','valvopatia'],['Marcapasso ou desfibrilador','MP/CDI']]},
+  {id:'resp', q:'Problemas respiratórios ou nos pulmões?', ex:'Ex.: asma, bronquite, enfisema (DPOC), apneia do sono ou ronco alto, fibrose pulmonar, gripe ou pneumonia recente', r:'respiratória', ops:[['Asma ou bronquite','asma/bronquite'],['DPOC ou enfisema','DPOC'],['Apneia do sono ou ronco alto','SAOS/roncos'],['Fibrose pulmonar','fibrose pulmonar'],['Gripe, pneumonia ou COVID nas últimas 4 semanas','IVAS/pneumonia < 4 sem'],['Usa oxigênio em casa','O2 domiciliar']]},
+  {id:'neuro', q:'Problemas neurológicos?', ex:'Ex.: derrame (AVC), convulsões, Parkinson, sequela de pancada forte na cabeça', r:'neurológica', ops:[['Derrame (AVC)','AVC prévio'],['Convulsões','convulsões'],['Doença de Parkinson','Parkinson'],['Sequela de traumatismo craniano','sequela de TCE']]},
+  {id:'osteo', q:'Problemas nos ossos, articulações ou músculos?', ex:'Ex.: artrite, problema de coluna, doença ou fraqueza muscular', r:'osteomuscular', ops:[['Artrite','artrite'],['Problema de coluna','doença de coluna'],['Doença ou alteração muscular','doença muscular']]},
+  {id:'sangue', q:'Problemas no sangue?', ex:'Ex.: anemia, doença falciforme, sangra com facilidade, trombose, embolia, já recebeu transfusão', r:'hematológica', ops:[['Anemia','anemia'],['Doença falciforme','doença falciforme'],['Problemas de coagulação','coagulopatia'],['Trombose venosa ou embolia pulmonar','TVP/TEP prévio'],['Já recebeu transfusão de sangue','transfusão prévia']]},
+  {id:'endo', q:'Problemas hormonais ou metabólicos?', ex:'Ex.: diabetes, tireoide, colesterol ou triglicérides altos', r:'endócrina', ops:[['Diabetes','DM'],['Tireoide','tireoidopatia'],['Colesterol ou triglicérides altos','DLP']]},
+  {id:'dente', q:'Problemas nos dentes?', ex:'Ex.: dente mole, dentadura, ponte ou outra prótese que sai da boca', r:'dentária', ops:[['Dentes moles','dentes moles'],['Prótese móvel (dentadura ou ponte)','prótese dentária móvel']]},
+  {id:'figado', q:'Problemas no fígado?', ex:'Ex.: cirrose, hepatite', r:'hepática', ops:[['Cirrose','cirrose'],['Hepatite','hepatite']]},
+  {id:'rins', q:'Problemas nos rins?', ex:'Ex.: infecção nos rins, rim fraco (insuficiência renal), diálise', r:'renal', ops:[['Infecção','infecção renal'],['Insuficiência renal (rim fraco)','DRC'],['Diálise','dialítico']]},
+  {id:'dig', q:'Problemas digestivos?', ex:'Ex.: úlcera, refluxo ou azia frequente, hérnia de hiato, megaesôfago, dificuldade de engolir', r:'digestiva', ops:[['Úlcera','úlcera'],['Refluxo ou azia frequente','DRGE'],['Hérnia de hiato','hérnia de hiato'],['Megaesôfago','megaesôfago'],['Dificuldade de engolir','disfagia']]},
+  {id:'onco', q:'Câncer?', ex:'Atual ou no passado, mesmo que já esteja curado', onco:true},
+  {id:'outros', q:'Algum outro problema de saúde?', ex:'Qualquer doença ou tratamento que não apareceu acima', texto:'Qual?'}
+];
+const ANTICOAG = ['AAS (Aspirina)','Clopidogrel','Prasugrel','Ticagrelor (Brilinta)','Varfarina (Marevan)','Rivaroxabana (Xarelto)','Apixabana (Eliquis)','Dabigatrana (Pradaxa)','Edoxabana (Lixiana)','Enoxaparina (Clexane)'];
+const CANETAS = ['Mounjaro','Ozempic','Wegovy','Saxenda','Rybelsus'];
+const FUMO = ['Cigarro comum','Cigarro eletrônico (vape)','Narguilé','Charuto ou cachimbo'];
+const FREQ_ALC = ['Raramente','Fins de semana','Várias vezes por semana','Todos os dias'];
+const RELACAO = ['Filho(a)','Cônjuge','Pai ou mãe','Irmão(ã)','Cuidador(a)','Outro'];
+
+const $ = (s,el=document)=>el.querySelector(s);
+const h = (tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)}kids.forEach(k=>k&&e.append(k));return e};
+
+function field(id,label,o={}){
+  const inp = o.area? h('textarea',{id}) : h('input',{type:o.type||'text',id});
+  if(o.ph) inp.placeholder=o.ph;
+  if(o.req) inp.dataset.req='1';
+  if(o.mode) inp.setAttribute('inputmode',o.mode);
+  if(o.ac) inp.setAttribute('autocomplete',o.ac);
+  const lab=h('label',{class:'f'},label);
+  if(o.hint) lab.append(h('span',{class:'hint',text:o.hint}));
+  lab.append(inp); return lab;
+}
+function chips(id,ops,single){
+  const box=h('div',{class:'chips'+(single?' single':''),id:'chips-'+id,role:'group'});
+  ops.forEach(o=>{const t=Array.isArray(o)?o[0]:o;box.append(h('button',{type:'button',class:'chip','aria-pressed':'false','data-v':t,text:t}))});
+  box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    const on=b.getAttribute('aria-pressed')!=='true';
+    if(single) box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed',on?'true':'false');save()});
+  return box;
+}
+/* Pergunta de duas opções. o.labels troca "Não/Sim"; o.def deixa uma opção já marcada; detalhes abrem com "sim". */
+function question(id,title,sub,kids,o={}){
+  const [l0,l1]=o.labels||['Não','Sim'];
+  const yn=h('div',{class:'yn'+(o.labels?' neutral':''),role:'group','aria-label':title},
+    h('button',{type:'button','data-v':'nao','aria-pressed':'false',text:l0}),
+    h('button',{type:'button','data-v':'sim','aria-pressed':'false',text:l1}));
+  const qt=h('div',{class:'qt'},title); if(sub) qt.append(h('small',{text:sub}));
+  const q=h('div',{class:'q'+(o.first?' first':''),id:'q-'+id,'data-yn':id},h('div',{class:'qhead'},qt,yn));
+  if(kids.length) q.append(h('div',{class:'more',hidden:''},...kids));
+  yn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;applyYN(q,b.dataset.v);save()});
+  if(o.def) applyYN(q,o.def);
+  return q;
+}
+function applyYN(q,v){
+  q.dataset.ans=v||''; q.classList.remove('missing');
+  q.querySelectorAll(':scope > .qhead .yn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'));
+  const m=q.querySelector(':scope > .more'); if(m) m.hidden = v!=='sim';
+}
+function setYN(id,v){const q=document.getElementById('q-'+id); if(q) applyYN(q,v)}
+const yn = id => (document.getElementById('q-'+id)||{dataset:{}}).dataset.ans || '';
+const val = id => (document.getElementById(id)?.value||'').trim();
+const picked = id => [...document.querySelectorAll('#chips-'+CSS.escape(id)+' .chip[aria-pressed=true]')].map(b=>b.dataset.v);
+const visible = el => !el.closest('[hidden]');
+
+/* ---- 1. Identificação ---- */
+const sId=$('#sec-id');
+sId.append(
+  question('quem','Quem está preenchendo?',null,[
+    field('resp-nome','Seu nome',{req:true,ac:'name'}),
+    h('span',{class:'lbl',text:'Qual a sua relação com o paciente?'}),chips('relacao',RELACAO,true),
+    field('resp-rel-outro','Se for outra, qual?',{ph:'Opcional'}),
+    field('nome','Nome completo do paciente',{req:true})
+  ],{first:true,labels:['Paciente','Responsável']}),
+  field('cirurgia','Qual cirurgia você vai fazer?',{area:true,req:true,hint:'Descreva com as suas palavras.'}),
+  h('div',{class:'row2'},field('peso','Peso (kg)',{type:'number',mode:'decimal',req:true}),field('altura','Altura (cm)',{type:'number',mode:'numeric',req:true})),
+  h('p',{class:'calc',id:'imc',hidden:''})
+);
+
+/* ---- 2. Saúde ---- */
+const sSaude=$('#sec-saude');
+SAUDE.forEach(c=>{
+  let kids=[];
+  if(c.ops){kids.push(h('span',{class:'lbl',text:'Marque o que você tem ou teve:'}),chips(c.id,c.ops),field(c.id+'-outro','Outro (escreva)',{ph:'Opcional'}))}
+  if(c.onco) kids.push(field('onco-qual','Qual câncer?'),
+    question('quimio','Fez quimioterapia?',null,[],{def:'nao'}),
+    question('radio','Fez radioterapia?',null,[field('radio-regiao','Em qual região do corpo?')],{def:'nao'}));
+  if(c.texto) kids.push(field(c.id+'-txt',c.texto,{area:true}));
+  sSaude.append(question(c.id,c.q,c.ex,kids));
+});
+sSaude.append(question('func','Consegue subir 2 lances de escada sem parar?','Sem precisar parar por falta de ar, cansaço ou dor no peito',[]));
+
+/* ---- 3. Medicamentos ---- */
+const sMed=$('#sec-med');
+const medList=h('div',{id:'medList',style:'display:flex;flex-direction:column;gap:10px'});
+let medSeq=0;
+function addMed(n='',t=''){
+  const k=++medSeq;
+  const row=h('div',{class:'med'},
+    h('label',{class:'f'},'Remédio e dose',Object.assign(h('input',{type:'text',id:'medn'+k,placeholder:'Ex.: Losartana 50mg'}),{value:n})),
+    h('label',{class:'f'},'Última vez que tomou',Object.assign(h('input',{type:'text',id:'medt'+k,placeholder:'Ex.: hoje às 8h'}),{value:t})),
+    h('button',{type:'button',class:'x','aria-label':'Remover',text:'×'}));
+  row.querySelector('.x').onclick=()=>{row.remove();if(!medList.children.length)addMed();save()};
+  medList.append(row);
+}
+addMed();
+const addBtn=h('button',{type:'button',class:'add',text:'+ Adicionar outro remédio'}); addBtn.onclick=()=>{addMed();medList.lastChild.querySelector('input').focus()};
+sMed.append(
+  question('med','Usou algum remédio nos últimos 10 dias?','Inclusive os que você não toma todo dia, como a cada 3 dias ou só quando precisa',[h('span',{class:'lbl',text:'Quais remédios usou nos últimos 10 dias?'}),medList,addBtn],{first:true}),
+  question('vit','Toma vitaminas, suplementos ou fitoterápicos?','Ex.: chás, cápsulas naturais, colágeno, ômega 3',[field('vit-txt','Quais?')]),
+  question('anticoag','Toma remédio para "afinar o sangue"?','Anticoagulantes ou antiagregantes. Ex.: AAS, clopidogrel, Xarelto, Eliquis, Marevan',[h('span',{class:'lbl',text:'Marque qual:'}),chips('anticoag',ANTICOAG),field('anticoag-outro','Outro (escreva)',{ph:'Opcional'}),field('anticoag-ult','Quando tomou a última dose?',{ph:'Ex.: ontem à noite'})]),
+  question('caneta','Usa caneta ou remédio para emagrecer ou para diabetes?','Ex.: Mounjaro, Ozempic, Wegovy, Rybelsus',[h('span',{class:'lbl',text:'Marque qual:'}),chips('caneta',CANETAS),field('caneta-outro','Outro (escreva)',{ph:'Opcional'}),field('caneta-ult','Data da última aplicação ou comprimido',{ph:'Ex.: quinta-feira, dia 26'})])
+);
+
+/* ---- 4. Cirurgias e anestesias anteriores ---- */
+const sCir=$('#sec-cir');
+sCir.append(
+  question('cirPrev','Já fez alguma cirurgia ou procedimento que envolveu sedação ou anestesia?','Ex.: cesárea, endoscopia, colonoscopia, cirurgia ou tratamento dentário com sedação',[
+    field('cirPrev-txt','O que você fez? Se lembrar, coloque o ano.',{area:true}),
+    question('intercor','Teve algum problema com anestesia ou com o procedimento em cirurgias anteriores?',null,[field('intercor-txt','O que aconteceu?',{area:true})],{def:'nao'})
+  ],{first:true}),
+  question('familia','Alguém da sua família já teve problema com anestesia?',null,[field('familia-txt','O que aconteceu e com quem?',{area:true})])
+);
+
+/* ---- 5. Hábitos e alergias ---- */
+const sHab=$('#sec-hab');
+sHab.append(
+  question('fumo','Fuma ou já fumou?','Inclui cigarro eletrônico (vape) e narguilé',[h('span',{class:'lbl',text:'Marque o que usa ou usou:'}),chips('fumo',FUMO),h('div',{class:'row2'},field('fumo-qtd','Quantos por dia?'),field('fumo-anos','Há quantos anos?')),field('fumo-parou','Se parou, há quanto tempo?',{ph:'Opcional'})],{first:true}),
+  question('alcool','Consome bebida alcoólica?',null,[h('span',{class:'lbl',text:'Com que frequência?'}),chips('alcool',FREQ_ALC,true),field('alcool-qtd','Quanto bebe de cada vez?',{ph:'Ex.: 3 latas de cerveja'})]),
+  question('drogas','Usa ou já usou alguma droga recreativa?','Ex.: maconha, cocaína, crack, ecstasy. Sua resposta é sigilosa e importante para a sua segurança.',[field('drogas-txt','Qual, com que frequência e quando foi a última vez?',{area:true})]),
+  question('alergia','Tem alguma alergia?','Remédios, alimentos, látex, esparadrapo…',[field('alergia-txt','A que você tem alergia?',{area:true})]),
+  question('gest','Para o sexo feminino: existe chance de estar grávida ou está amamentando?','Se o paciente for do sexo masculino, marque Não.',[h('span',{class:'lbl',text:'Marque o que se aplica:'}),chips('gest',['Pode estar grávida','Está amamentando'])])
+);
+
+/* ---- Cálculos ---- */
+function imc(){
+  const p=parseFloat(val('peso').replace(',','.')), a=parseFloat(val('altura').replace(',','.'))/100;
+  const el=$('#imc'); if(p>0&&a>0.4){const v=p/(a*a);el.hidden=false;el.textContent='IMC: '+v.toFixed(1).replace('.',',');return v}
+  el.hidden=true;return null;
+}
+
+document.getElementById('acomp-tel').addEventListener('input',e=>{
+  let d=e.target.value.replace(/\D/g,'');if(d.startsWith('55')&&d.length>11)d=d.slice(2);d=d.slice(0,11);let o=d;
+  if(d.length>7)o='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);else if(d.length>2)o='('+d.slice(0,2)+') '+d.slice(2);
+  e.target.value=o;
+});
+
+/* ---- Progresso ---- */
+const reqFields=()=>[...document.querySelectorAll('[data-req]')].filter(visible);
+const allYN=()=>[...document.querySelectorAll('.q[data-yn]')].filter(visible);
+function progress(){
+  const qs=allYN(), fs=reqFields(); const total=qs.length+fs.length;
+  const done=qs.filter(q=>q.dataset.ans).length+fs.filter(f=>f.value.trim()).length;
+  const pb=$('#pbar'),pt=$('#ptxt'); if(pb)pb.style.width=(total?done/total*100:0)+'%'; if(pt)pt.textContent=done+' de '+total;
+}
+
+/* ---- Rascunho no aparelho do paciente ---- */
+const KEY='avaliacao-pre-anestesica-v5';
+function snapshot(){
+  const s={f:{},yn:{},ch:{},meds:[],ciente:$('#ciente').checked};
+  document.querySelectorAll('#form input[type=text],#form input[type=number],#form textarea').forEach(i=>{if(!/^med[nt]\d/.test(i.id)&&i.value)s.f[i.id]=i.value});
+  document.querySelectorAll('.q[data-yn]').forEach(q=>{if(q.dataset.ans)s.yn[q.dataset.yn]=q.dataset.ans});
+  document.querySelectorAll('.chips').forEach(c=>{const v=[...c.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v);if(v.length)s.ch[c.id]=v});
+  medList.querySelectorAll('.med').forEach(r=>{const [n,t]=r.querySelectorAll('input');if(n.value||t.value)s.meds.push([n.value,t.value])});
+  return s;
+}
+function save(){progress();try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
+function load(){
+  let s; try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){} if(!s)return;
+  Object.entries(s.f||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+  Object.entries(s.yn||{}).forEach(([id,v])=>setYN(id,v));
+  Object.entries(s.ch||{}).forEach(([id,vs])=>document.querySelectorAll('#'+CSS.escape(id)+' .chip').forEach(b=>b.setAttribute('aria-pressed',vs.includes(b.dataset.v)?'true':'false')));
+  if(s.meds&&s.meds.length){medList.innerHTML='';s.meds.forEach(([n,t])=>addMed(n,t))}
+  $('#ciente').checked=!!s.ciente; imc();
+}
+document.addEventListener('input',e=>{e.target.classList.remove('bad');if(e.target.id==='peso'||e.target.id==='altura')imc();save()});
+$('#ciente').addEventListener('change',save);
+load(); progress();
+
+/* ---- Mensagem no formato da equipe ---- */
+const ult = t => t?' (últ: '+t+')':'';
+function apList(){
+  const ap=[];
+  SAUDE.forEach(c=>{
+    if(yn(c.id)!=='sim') return;
+    if(c.ops){const sel=picked(c.id).map(t=>(c.ops.find(o=>o[0]===t)||[t,t])[1]);const o=val(c.id+'-outro');if(o)sel.push(o);
+      ap.push(...(sel.length?sel:['doença '+c.r+' (não especificou)']))}
+    else if(c.onco){const rt=yn('radio')==='sim';const tr=[yn('quimio')==='sim'?'QT':'',rt?'RT'+(val('radio-regiao')?' em '+val('radio-regiao'):''):''].filter(Boolean);
+      ap.push('CA'+(val('onco-qual')?' de '+val('onco-qual'):' (não especificou)')+(tr.length?' ('+tr.join(', ')+')':' (sem QT/RT)'))}
+    else ap.push(val(c.id+'-txt')||'outra doença (não especificou)');
+  });
+  return ap;
+}
+function buildMsg(){
+  const L=[]; const i=imc(); const resp=yn('quem')==='sim';
+  const nome=val('nome'); const primeiro=nome.split(/\s+/)[0]||nome;
+  L.push('*Avaliação pré-anestésica*');
+  if(resp){const r=picked('relacao')[0];const rel=r==='Outro'?(val('resp-rel-outro')||'outro'):(r||'');
+    L.push('Paciente: '+nome+' · preenchido por '+val('resp-nome')+(rel?', '+rel.toLowerCase():''))}
+  else L.push('Preenchido pelo próprio paciente');
+  L.push('');
+  L.push((resp?primeiro+' ':'')+'P '+val('peso')+'kg, Alt '+val('altura')+'cm'+(i?', IMC '+i.toFixed(1).replace('.',','):''));
+  if(yn('gest')==='sim'){const g=picked('gest').map(t=>t==='Pode estar grávida'?'⚠️ possibilidade de gestação':'Amamentando');L.push(g.length?g.join(', '):'⚠️ gestação/amamentação (não especificou)')}
+  L.push('Cirurgia (relato): '+val('cirurgia'));
+  const ap=apList(); L.push('AP: '+(ap.length?ap.join(', '):'nega comorbidades'));
+  L.push(yn('func')==='sim'?'CF: sobe 2 lances de escada sem parar (> 4 METs)':'CF: NÃO sobe 2 lances de escada sem parar (< 4 METs)');
+  const muc=[];
+  if(yn('med')==='sim')[...medList.querySelectorAll('.med')].forEach(r=>{const[n,t]=r.querySelectorAll('input');if(n.value.trim())muc.push(n.value.trim()+ult(t.value.trim()))});
+  if(yn('vit')==='sim')muc.push('suplementos: '+(val('vit-txt')||'não especificou'));
+  L.push('MUC: '+(muc.length?muc.join(', '):(yn('med')==='sim'?'usa, mas não listou':'nega')));
+  if(yn('anticoag')==='sim'){const x=picked('anticoag');if(val('anticoag-outro'))x.push(val('anticoag-outro'));L.push('⚠️ Anticoag/antiagreg: '+(x.join(', ')||'não especificou')+ult(val('anticoag-ult')))}
+  if(yn('caneta')==='sim'){const x=picked('caneta');if(val('caneta-outro'))x.push(val('caneta-outro'));L.push('⚠️ GLP-1/emagrecedor: '+(x.join(', ')||'não especificou')+ult(val('caneta-ult')))}
+  L.push('AC: '+(yn('cirPrev')==='sim'?(val('cirPrev-txt')||'sim (não descreveu)'):'nega cirurgias/anestesias prévias'));
+  const neg=[];
+  if(yn('cirPrev')==='sim'){if(yn('intercor')==='sim')L.push('⚠️ Intercorrência prévia: '+(val('intercor-txt')||'não descreveu'));else neg.push('intercorrências prévias')}
+  if(yn('familia')==='sim')L.push('⚠️ Familiar c/ intercorrência anestésica: '+(val('familia-txt')||'não descreveu'));else neg.push('história familiar de intercorrência anestésica');
+  if(neg.length)L.push('Nega '+neg.join(' e '));
+  const vic=[];
+  if(yn('fumo')==='sim'){const tipo=picked('fumo').map(t=>t.replace(' (vape)','').toLowerCase());const parou=val('fumo-parou');
+    vic.push((parou?'ex-tabagista':'tabagista')+(tipo.length?' ('+tipo.join(', ')+')':'')+(val('fumo-qtd')?' '+val('fumo-qtd')+'/dia':'')+(val('fumo-anos')?' há '+val('fumo-anos')+' anos':'')+(parou?', parou há '+parou:''))}
+  if(yn('alcool')==='sim')vic.push('etilista'+([picked('alcool')[0],val('alcool-qtd')].filter(Boolean).length?' ('+[picked('alcool')[0],val('alcool-qtd')].filter(Boolean).join(', ').toLowerCase()+')':''));
+  if(yn('drogas')==='sim')vic.push('drogas: '+(val('drogas-txt')||'não especificou'));
+  const alg=yn('alergia')==='sim'?'⚠️ Alergia: '+(val('alergia-txt')||'não especificou'):'Nega alergias';
+  L.push(alg+', '+(vic.length?vic.join(', '):'nega vícios'));
+  L.push($('#ciente').checked?'Oriento jejum e internação':'⚠️ Não confirmou leitura das orientações de jejum e internação');
+  L.push('');
+  L.push('*Acompanhante:* '+((val('acomp-nome')||val('acomp-tel'))?[val('acomp-nome'),val('acomp-tel')].filter(Boolean).join(' · '):'não informou'));
+  if(val('duvidas'))L.push('*Dúvidas/preocupações:* '+val('duvidas'));
+  return L.join('\n');
+}
+
+function waNumber(){const x=(location.hash||'').replace(/\D/g,'');return x.length>=10?x:WHATSAPP_NUMERO.replace(/\D/g,'')}
+
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  let first=null;
+  reqFields().forEach(f=>{const bad=!f.value.trim();f.classList.toggle('bad',bad);if(bad&&!first)first=f});
+  allYN().forEach(q=>{if(!q.dataset.ans){q.classList.add('missing');if(!first)first=q}});
+  const err=$('#err');
+  if(first){err.hidden=false;err.textContent='Faltam algumas respostas. Elas estão marcadas em laranja.';first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  err.hidden=true;
+  const msg=buildMsg(); const num=waNumber();
+  $('#waLink').href='https://wa.me/'+num+'?text='+encodeURIComponent(msg); $('#preview').textContent=msg;
+  $('#done').hidden=false; $('#done').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#copyBtn').addEventListener('click',()=>{
+  const t=$('#preview').textContent; const b=$('#copyBtn');
+  const sel=()=>{const r=document.createRange();r.selectNodeContents($('#preview'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{b.textContent='Mensagem copiada'},()=>{sel();b.textContent='Texto selecionado: copie'})}else{sel();b.textContent='Texto selecionado: copie'}
+});
+</script>
+</body>
+</html>
