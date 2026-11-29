@@ -331,13 +331,17 @@ sId.append(
   question('quem','Quem está preenchendo?',null,[
     field('resp-nome','Seu nome',{req:true,ac:'name',cap:'words'}),
     h('span',{class:'lbl',text:'Qual a sua relação com o paciente?'}),chips('relacao',RELACAO,true),
-    field('resp-rel-outro','Se for outra, qual?',{ph:'Opcional'})
+    Object.assign(field('resp-rel-outro','Se for outra, qual?',{ph:'Opcional'}),{id:'rel-outro-box',hidden:true})
   ],{first:true,labels:['Paciente','Responsável']}),
   field('cirurgia','Qual cirurgia você vai fazer?',{area:true,req:true,hint:'Descreva com as suas palavras.'}),
   h('div',{class:'row2'},field('peso','Peso (kg)',{mode:'decimal',req:true,ac:'off'}),field('altura','Altura (cm)',{mode:'decimal',req:true,ac:'off'})),
   h('p',{class:'aprox',text:'Pode ser aproximado.'}),
   h('p',{class:'calc',id:'imc',hidden:''})
 );
+
+/* "Se for outra, qual?" só aparece quando a pessoa marca "Outro" */
+function relSync(){$('#rel-outro-box').hidden=picked('relacao')[0]!=='Outro'}
+$('#chips-relacao').addEventListener('click',relSync);
 
 /* ---- 2. Saúde ---- */
 const sSaude=$('#sec-saude');
@@ -472,7 +476,7 @@ function load(){
 }
 document.addEventListener('input',e=>{e.target.classList.remove('bad');if(e.target.tagName==='TEXTAREA')cresce(e.target);if(e.target.id==='peso'||e.target.id==='altura')imc();save()});
 $('#ciente').addEventListener('change',save);
-load(); fotoSync(); document.querySelectorAll('input').forEach(i=>i._sync&&i._sync()); progress();
+load(); fotoSync(); relSync(); document.querySelectorAll('input').forEach(i=>i._sync&&i._sync()); progress();
 /* Pedido de ligação, para quem tem dificuldade com o formulário */
 $('#telBtn').href='https://wa.me/'+waNumber()+'?text='+encodeURIComponent('Olá, Dr. Tiago. Prefiro conversar por telefone sobre a avaliação pré-anestésica.');
 document.querySelectorAll('#form textarea').forEach(t=>{if(t.value&&visible(t))cresce(t)});
