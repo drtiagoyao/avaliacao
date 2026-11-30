@@ -131,8 +131,8 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .tel{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:.92rem;font-weight:500;color:var(--navy);text-decoration:none;padding:10px 14px;min-height:44px;border:1px solid var(--line-2);border-radius:8px;background:var(--sheet)}
 .tel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sh .no.ok::after{content:" ✓";color:#1E8B50;font-weight:700}
-.salvar{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.95rem;font-weight:600;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--navy);background:var(--sheet);color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(15,29,44,.14)}
-.salvar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.salvar{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--navy);background:var(--sheet);color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(15,29,44,.14)}
+.salvar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .salvar.ok{border-color:#1E8B50;color:#1E8B50}
 body.digitando .salvar,body.digitando .aviso-salvo{display:none}
 .aviso-salvo{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;font-size:.92rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line-2);border-radius:8px;padding:10px 14px;box-shadow:0 2px 10px rgba(15,29,44,.12);transition:opacity .7s ease;animation:avisoEntra .3s ease-out}
@@ -240,7 +240,7 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
     </main>
   </form>
 </div>
-<button type="button" class="salvar" id="salvarBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Salvar respostas</span></button>
+<button type="button" class="salvar" id="salvarBtn" aria-label="Salvar respostas" title="Salvar respostas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg></button>
 <p class="aviso-salvo" id="avisoSalvo" role="status" aria-live="polite" hidden></p>
 
 <script>
@@ -483,12 +483,12 @@ function estadoSalvar(){
   const atual=JSON.stringify(snapshot()), salvo=ler(localStorage,KEY_SALVO), b=$('#salvarBtn');
   b.hidden = atual===inicial && !salvo;
   const ok = atual===salvo; b.classList.toggle('ok',ok);
-  b.querySelector('span').textContent = ok ? 'Respostas salvas' : 'Salvar respostas';
+  const t = ok ? 'Respostas salvas' : 'Salvar respostas'; b.setAttribute('aria-label',t); b.title=t;
 }
 let avisoT,avisoT2;
 function avisa(t){const a=$('#avisoSalvo');clearTimeout(avisoT);clearTimeout(avisoT2);
   a.textContent=t;a.classList.remove('saindo');a.hidden=true;void a.offsetWidth;a.hidden=false;
-  avisoT=setTimeout(()=>{a.classList.add('saindo');avisoT2=setTimeout(()=>{a.hidden=true;a.classList.remove('saindo')},700)},9000)}
+  avisoT=setTimeout(()=>{a.classList.add('saindo');avisoT2=setTimeout(()=>{a.hidden=true;a.classList.remove('saindo')},700)},6000)}
 $('#salvarBtn').addEventListener('click',()=>{
   try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));avisa('Salvo neste dispositivo. Você pode fechar e continuar depois pelo mesmo link.')}
   catch(e){avisa('Não foi possível salvar neste navegador.')}
