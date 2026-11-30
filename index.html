@@ -506,7 +506,9 @@ function avisa(t){const a=$('#avisoSalvo');clearTimeout(avisoT);clearTimeout(avi
   a.textContent=t;a.classList.remove('saindo');a.hidden=true;void a.offsetWidth;a.hidden=false;
   avisoT=setTimeout(()=>{a.classList.add('saindo');avisoT2=setTimeout(()=>{a.hidden=true;a.classList.remove('saindo')},700)},6000)}
 $('#salvarBtn').addEventListener('click',()=>{
-  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));avisa('Salvo neste dispositivo. Você pode fechar e continuar depois pelo mesmo link.')}
+  /* A frase aparece só no primeiro salvamento; depois, o disquete verde basta */
+  const primeira=!ler(localStorage,KEY_SALVO);
+  try{localStorage.setItem(KEY_SALVO,JSON.stringify(snapshot()));if(primeira)avisa('Salvo neste dispositivo. Você pode fechar e continuar depois pelo mesmo link.')}
   catch(e){avisa('Não foi possível salvar neste navegador.')}
   $('#salvarBtn').classList.remove('extenso'); estadoSalvar();
 });
