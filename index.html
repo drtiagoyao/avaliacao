@@ -145,7 +145,7 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .salvar .rot{max-width:0;margin-left:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .3s ease,margin .3s ease,opacity .2s ease}
 .salvar.extenso{padding:0 18px 0 14px}
 .salvar.extenso .rot{max-width:90px;margin-left:8px;opacity:1}
-body.descendo .salvar{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+body.descendo .salvar{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .6s ease,opacity .6s ease}
 .salvar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .salvar.ok{border-color:#1E8B50;color:#1E8B50}
 body.digitando .salvar,body.digitando .aviso-salvo{display:none}
@@ -514,16 +514,19 @@ $('#salvarBtn').addEventListener('click',()=>{
 });
 /* O disquete some quando a pessoa desce a tela e volta quando ela sobe */
 /* Aparece primeiro com a palavra "Salvar" e encolhe para só o ícone quando a pessoa desce; volta também quando ela para de rolar */
-let ultimoY=scrollY, rolTick=false, reveladoEm=0, paradoT;
-function revelar(){if(document.body.classList.contains('descendo')){document.body.classList.remove('descendo');reveladoEm=Date.now()}}
+/* Só sai da tela depois de a pessoa descer cerca de 300 px seguidos, e sai devagar */
+let ultimoY=scrollY, rolTick=false, reveladoEm=0, paradoT, inicioDesc=null;
+function revelar(){if(document.body.classList.contains('descendo')){document.body.classList.remove('descendo');reveladoEm=Date.now();inicioDesc=null}}
 addEventListener('scroll',()=>{clearTimeout(paradoT);paradoT=setTimeout(revelar,1000);
   if(rolTick)return;rolTick=true;requestAnimationFrame(()=>{
   const y=scrollY, d=y-ultimoY, b=$('#salvarBtn'), body=document.body;
-  if(y<80) revelar();
+  if(y<80){revelar();inicioDesc=null}
   else if(d>8){
-    if(!body.classList.contains('descendo')&&!b.hidden&&b.classList.contains('extenso')&&Date.now()-reveladoEm>1500) b.classList.remove('extenso');
-    body.classList.add('descendo')}
-  else if(d<-8) revelar();
+    if(inicioDesc===null) inicioDesc=ultimoY;
+    if(y-inicioDesc>300){
+      if(!body.classList.contains('descendo')&&!b.hidden&&b.classList.contains('extenso')&&Date.now()-reveladoEm>1500) b.classList.remove('extenso');
+      body.classList.add('descendo')}}
+  else if(d<-8){revelar();inicioDesc=null}
   if(Math.abs(d)>8||y<80) ultimoY=y; rolTick=false})},{passive:true});
 /* Vibração curta ao tocar nas respostas (só em aparelhos que suportam, como Android) */
 document.addEventListener('click',e=>{if(e.target.closest('.yn button,.chip,.quick button')&&navigator.vibrate){try{navigator.vibrate(12)}catch(_){}}});
