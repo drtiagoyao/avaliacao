@@ -131,7 +131,8 @@ input.bad,textarea.bad{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-
 .tel{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px;font-size:.92rem;font-weight:500;color:var(--navy);text-decoration:none;padding:10px 14px;min-height:44px;border:1px solid var(--line-2);border-radius:8px;background:var(--sheet)}
 .tel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sh .no.ok::after{content:" ✓";color:#1E8B50;font-weight:700}
-.salvar{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--navy);background:var(--sheet);color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(15,29,44,.14)}
+.salvar{position:fixed;z-index:5;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--navy);background:var(--sheet);color:var(--navy);cursor:pointer;box-shadow:0 2px 10px rgba(15,29,44,.14);transition:transform .25s ease,opacity .25s ease}
+body.descendo .salvar{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
 .salvar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .salvar.ok{border-color:#1E8B50;color:#1E8B50}
 body.digitando .salvar,body.digitando .aviso-salvo{display:none}
@@ -494,6 +495,14 @@ $('#salvarBtn').addEventListener('click',()=>{
   catch(e){avisa('Não foi possível salvar neste navegador.')}
   estadoSalvar();
 });
+/* O disquete some quando a pessoa desce a tela e volta quando ela sobe */
+let ultimoY=scrollY, rolTick=false;
+addEventListener('scroll',()=>{if(rolTick)return;rolTick=true;requestAnimationFrame(()=>{
+  const y=scrollY, d=y-ultimoY;
+  if(y<80) document.body.classList.remove('descendo');
+  else if(d>8) document.body.classList.add('descendo');
+  else if(d<-8) document.body.classList.remove('descendo');
+  if(Math.abs(d)>8||y<80) ultimoY=y; rolTick=false})},{passive:true});
 /* Com o teclado aberto, o botão sai da frente */
 document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=checkbox]),textarea'))document.body.classList.add('digitando')});
 document.addEventListener('focusout',()=>document.body.classList.remove('digitando'));
