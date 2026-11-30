@@ -12,7 +12,14 @@
 <meta property="og:url" content="https://drtiagoyao.github.io/avaliacao/">
 <meta property="og:title" content="Avaliação pré-anestésica · Dr. Tiago Watanabe Yao">
 <meta property="og:description" content="Questionário pré-operatório. Leva cerca de 5 minutos e as respostas chegam pelo WhatsApp.">
+<meta property="og:image" content="https://drtiagoyao.github.io/avaliacao/previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="315">
+<meta property="og:image:alt" content="Ensō, círculo zen pintado a pincel">
 <title>Avaliação Pré-Anestésica</title>
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
 <style>
@@ -43,7 +50,10 @@ html.grande{font-size:118.75%}
 .top{padding:28px 0 0;position:relative}
 .letra{position:absolute;top:22px;right:0;width:44px;height:44px;font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:var(--sheet);border:1px solid var(--line-2);border-radius:8px;cursor:pointer}
 .letra[aria-pressed=true]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
-.id{display:flex;flex-direction:column;gap:2px;padding-bottom:18px;padding-right:56px;border-bottom:2px solid var(--navy)}
+.id{display:flex;align-items:center;gap:14px;padding-bottom:18px;padding-right:56px;border-bottom:2px solid var(--navy)}
+.id .marca{width:56px;height:56px;flex:none;display:block}
+.id .txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+@media (max-width:380px){.id{flex-direction:column;align-items:flex-start;gap:10px}.id .marca{width:48px;height:48px}}
 .id .nm{font-family:var(--font-title);font-weight:500;font-size:1.35rem;color:var(--ink);line-height:1.25}
 .id .sp{font-size:.9rem;color:var(--body)}
 .id .reg{font-size:.78rem;color:var(--muted);letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-top:4px}
@@ -167,9 +177,12 @@ button:focus-visible,.chip:focus-visible,a:focus-visible{outline:2px solid var(-
   <header class="top">
     <button type="button" class="letra" id="letraBtn" aria-label="Aumentar letra" aria-pressed="false">A+</button>
     <div class="id">
-      <div class="nm">Dr. Tiago Watanabe Yao</div>
-      <div class="sp">Médico anestesiologista pelo Hospital das Clínicas da FMUSP</div>
-      <div class="reg">CRM-SP 218884 · RQE 136506</div>
+      <img class="marca" src="enso.png" alt="" width="56" height="56">
+      <div class="txt">
+        <div class="nm">Dr. Tiago Watanabe Yao</div>
+        <div class="sp">Médico anestesiologista pelo Hospital das Clínicas da FMUSP</div>
+        <div class="reg">CRM-SP 218884 · RQE 136506</div>
+      </div>
     </div>
     <div class="titleblock">
       <span class="eyebrow">Questionário pré-operatório</span>
